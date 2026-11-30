@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1FF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="냥냥 AI 사무실">
+<meta name="application-name" content="냥냥 AI 사무실">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>냥냥 AI 사무실</title>
+<meta name="description" content="보라님의 AI 7인 워크스테이션 · 채널 17개 · 본업·사이드 프로젝트 · 성과 보고를 한 화면에서.">
+<meta property="og:title" content="냥냥 AI 사무실">
+<meta property="og:description" content="AI 7인이 함께 일하는 사무실 — 채널 현황과 오늘 할 일을 한눈에.">
+<meta property="og:image" content="assets/office.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --ink:#241B3B; --ink2:#4B4460; --ink3:#6B6480;
+  --bg:#FBF9FF; --card:#FFFFFF;
+  --line:#EDE7F8; --line2:#E2DBF3;
+  --violet:#6D4AFF; --violet-dark:#4A2BD6; --violet-soft:#F2EDFF;
+  --green-bg:#E8F8F0; --green:#12704A;
+  --amber-bg:#FFF3E2; --amber:#8A4B0B;
+  --rose-bg:#FDECEF; --rose:#9B2645;
+  --shadow:0 2px 12px rgba(80,52,200,.07);
+  --r:18px;
+  --tabh:66px;
+  --own-main:#6D4AFF; --own-baby:#C06400; --own-me:#3F3A55;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  background:linear-gradient(180deg,#F7F2FF 0,#FCFAFF 340px) no-repeat, var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.2px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+ul,ol{margin:0; padding:0; list-style:none}
+h1,h2,h3,h4{margin:0; font-weight:800; letter-spacing:-.4px}
+img{max-width:100%; display:block}
+
+/* ── header ── */
+.hdr{background:linear-gradient(118deg,#ECE3FF 0%,#F8F5FF 46%,#FFF6EC 100%); color:var(--ink);
+  padding:16px 18px 18px; border-bottom:1px solid var(--line2)}
+.hdr-in{max-width:760px; margin:0 auto}
+.hdr-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:8px; font-size:19px; font-weight:800; letter-spacing:-.6px; color:#2D2246}
+.brand .paw{font-size:20px}
+.chatbtn{display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:999px;
+  background:var(--violet); color:#fff; font-size:13px; font-weight:800; white-space:nowrap;
+  box-shadow:0 3px 10px rgba(109,74,255,.28)}
+.hdr-sub{margin-top:9px; display:flex; flex-wrap:wrap; gap:8px; font-size:13.5px; color:#5C5476; font-weight:700}
+.hdr-sub .sep{opacity:.45}
+.hdr-sub b{color:#2D2246; font-weight:800}
+
+main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px + env(safe-area-inset-bottom))}
+.panel{display:none}
+.panel.is-on{display:block}
+
+/* ── blocks ── */
+.hero{border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow); background:#FDFAF4;
+  border:1px solid var(--line)}
+.hero img{width:100%; height:auto; aspect-ratio:1500/844; object-fit:cover}
+.sec{margin-top:24px}
+.sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 2px 10px}
+.sec-h h2{font-size:16px; display:flex; align-items:center; gap:7px}
+.sec-h h2::before{content:""; width:3px; height:15px; border-radius:2px; background:var(--violet)}
+.sec-h .hint{font-size:13px; color:var(--ink3); font-weight:700}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.stack{display:grid; gap:12px}
+
+/* ── list item (AI · 채널 · 프로젝트 공통) ── */
+.item{display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:13px;
+  width:100%; text-align:left; padding:15px 16px; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.item:active{background:#FAF7FF}
+.ava{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; font-size:21px;
+  background:var(--violet-soft); flex:0 0 auto}
+.item[data-boss="1"] .ava{background:linear-gradient(135deg,#F1EBFF,#DCD1FF); box-shadow:inset 0 0 0 2px #9174FF}
+.t{display:block; font-size:16.5px; font-weight:800; letter-spacing:-.45px; line-height:1.3}
+.one{display:block; font-size:14px; color:var(--ink2); line-height:1.45; margin-top:3px}
+.badge{display:inline-block; font-size:12px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap; letter-spacing:-.2px}
+.badge.green{background:var(--green-bg); color:var(--green)}
+.badge.amber{background:var(--amber-bg); color:var(--amber)}
+.badge.rose{background:var(--rose-bg); color:var(--rose)}
+.badge.violet{background:var(--violet-soft); color:#4630A8}
+.badge.gray{background:#F1EFE9; color:#4A4658}
+.item .end{display:flex; flex-direction:column; align-items:flex-end; gap:6px}
+.chev{color:#A9A2B8; font-size:17px; font-weight:700; line-height:1}
+
+/* ── checklist ── */
+.check{padding:18px 18px 8px}
+.check li{display:grid; grid-template-columns:22px 1fr; gap:11px; padding:10px 0; border-top:1px solid var(--line)}
+.check li:first-child{border-top:0; padding-top:2px}
+.check li:last-child{padding-bottom:12px}
+.check .num{width:22px; height:22px; border-radius:50%; background:var(--violet-soft); color:#4630A8;
+  font-size:12px; font-weight:800; display:grid; place-items:center; margin-top:1px}
+.check .txt{font-size:14.5px; font-weight:700; line-height:1.45}
+.check .sub{display:block; font-size:13.5px; font-weight:600; color:var(--ink3); margin-top:2px}
+.check li.hot .txt{color:#8E2540}
+
+/* ── filters ── */
+.filters{display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; font-size:14px; font-weight:800; padding:9px 15px; border-radius:999px;
+  background:#fff; border:1px solid var(--line2); color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--violet); border-color:var(--violet); color:#fff;
+  box-shadow:0 3px 10px rgba(109,74,255,.25)}
+.plat{margin:18px 2px 12px; font-size:14px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:7px}
+.plat .cnt{font-size:12.5px; font-weight:800; color:#4630A8; background:var(--violet-soft); padding:2px 8px; border-radius:999px}
+.chlist{display:grid; gap:17px; margin-top:18px}
+/* 담당 요약 */
+.own-sum{display:flex; flex-wrap:wrap; gap:7px; margin:2px 2px 0}
+.own-sum span{font-size:12.5px; font-weight:800; padding:5px 11px; border-radius:999px;
+  background:#fff; border:1px solid var(--line2); color:var(--ink2); letter-spacing:-.2px}
+.own-sum .s-main{border-color:#CFC2FF; color:#4A2BD6; background:#F7F3FF}
+.own-sum .s-baby{border-color:#F3DCBB; color:#8A4B0B; background:#FFF9F0}
+.own-sum .s-me{border-color:#DCD8E6; color:#3F3A55; background:#FAFAFC}
+.own-sum .s-lead{border:0; background:none; padding:5px 2px 5px 2px; color:var(--ink3); font-size:12.5px}
+/* 채널 카드 — 담당 배지가 카드 바깥 위쪽에 붙습니다 */
+.chwrap{position:relative}
+.owner{position:absolute; top:-12px; left:14px; z-index:3;
+  display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; letter-spacing:-.2px;
+  padding:3px 12px; border-radius:999px; line-height:1.6; color:#fff;
+  border:2px solid #fff; box-shadow:0 3px 9px rgba(60,40,120,.18)}
+.owner::before{content:""; width:6px; height:6px; border-radius:50%; background:#fff; opacity:.92}
+.owner.main{background:var(--own-main)}
+.owner.baby{background:var(--own-baby)}
+.owner.me{background:var(--own-me)}
+.ch{display:block; padding:21px 16px 15px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.ch:active{background:#FAF7FF}
+.ch-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.ch-name{font-size:16.5px; font-weight:800; letter-spacing:-.45px; display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.ch-plat{font-size:11.5px; font-weight:800; letter-spacing:-.2px; color:#4A2BD6; background:var(--violet-soft);
+  padding:2px 8px; border-radius:8px; line-height:1.6}
+.ch-handle{font-size:14px; color:var(--ink3); font-weight:700; margin-top:3px}
+.ch-note{font-size:14px; color:var(--ink2); margin-top:8px; line-height:1.45}
+.ch-mine{font-size:12.5px; color:var(--ink3); font-weight:700; margin-top:6px}
+.ch-go{margin-top:10px; font-size:14px; font-weight:800; color:var(--violet)}
+
+/* ── projects ── */
+.proj{display:block; width:100%; text-align:left; padding:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.proj:active{background:#FAF7FF}
+.proj .head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.proj .nm{font-size:16.5px; font-weight:800; letter-spacing:-.45px}
+.proj .sub{font-size:14px; color:var(--ink2); margin-top:3px}
+.bar{height:5px; border-radius:99px; background:#EEEAF3; margin-top:12px; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:99px; background:var(--violet)}
+
+/* ── report ── */
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.tile{padding:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.tile .lbl{font-size:13.5px; font-weight:700; color:var(--ink2); line-height:1.35}
+.tile .val{font-size:26px; font-weight:800; letter-spacing:-1px; margin-top:6px; font-variant-numeric:tabular-nums}
+.tile .val small{font-size:14px; font-weight:800; color:var(--ink2); margin-left:2px; letter-spacing:-.2px}
+.tile .note{font-size:13.5px; color:var(--ink3); font-weight:600; margin-top:4px}
+.yt{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+.yt-row{display:grid; grid-template-columns:minmax(0,1fr) 66px 108px; gap:10px; align-items:center; padding:13px 16px; border-top:1px solid var(--line)}
+.yt-row:first-child{border-top:0; padding-top:14px; padding-bottom:10px}
+.yt-row .nm{font-size:14.5px; font-weight:800}
+.yt-row .hd{font-size:13px; color:var(--ink3); font-weight:600; margin-top:1px}
+.yt-row .num{font-size:15.5px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.yt-row .num .u{font-size:13.5px; font-weight:700; margin-left:1px}
+.yt-row .num small{display:block; font-size:12.5px; font-weight:600; color:var(--ink3); margin-top:1px; letter-spacing:-.2px}
+.yt-row.head .nm,.yt-row.head .num{font-size:13px; font-weight:700; color:var(--ink3)}
+.lead{margin-top:12px; padding:14px 16px; border-radius:14px; background:#FFF9EE; border:1px solid #F2E5CB;
+  font-size:14px; color:#6A3E12; line-height:1.55; font-weight:600}
+.lead b{color:#8A4B0B}
+.dl{display:grid; gap:12px}
+.dl li{padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.dl li.hot{background:#FFF9EE; border-color:#F2E5CB}
+.dl .w{font-size:13px; font-weight:800; color:#4630A8}
+.dl li.hot .w{color:#8E2540}
+.dl .t{font-size:14.5px; font-weight:700; margin-top:2px}
+.dl .n{font-size:13.5px; color:var(--ink3); font-weight:600; margin-top:1px}
+.src{margin-top:18px; font-size:13px; color:var(--ink3); line-height:1.6; font-weight:600}
+
+/* ── tab bar ── */
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:70;
+  display:flex; background:rgba(255,255,255,.97); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line2); padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 14px rgba(80,52,200,.07)}
+.tab{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:54px; border-radius:12px; color:#6A6578; font-size:12.5px; font-weight:800}
+.tab .ic{font-size:21px; line-height:1}
+.tab[aria-selected="true"]{color:var(--violet); background:var(--violet-soft)}
+
+/* ── sheet ── */
+.sheet-wrap{position:fixed; inset:0; z-index:90; display:none}
+.sheet-wrap.on{display:block}
+.sheet-bd{position:absolute; inset:0; background:rgba(20,16,32,.45)}
+.sheet{position:absolute; left:0; right:0; bottom:0; max-height:88vh; overflow:auto;
+  background:#fff; border-radius:22px 22px 0 0; padding:8px 18px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(20,16,32,.3)}
+.grab{width:40px; height:4px; border-radius:99px; background:#E3DED2; margin:8px auto 14px}
+.sh-top{display:grid; grid-template-columns:50px 1fr auto; gap:12px; align-items:center}
+.sh-top .ava{width:50px; height:50px; font-size:24px; border-radius:14px}
+.sh-top h3{font-size:19px; line-height:1.3}
+.sh-top .sub{font-size:14px; color:var(--ink3); font-weight:600; margin-top:2px}
+.x{width:34px; height:34px; border-radius:50%; background:#F2EFE8; color:#4A4658; font-size:16px; font-weight:800;
+  display:grid; place-items:center}
+.sh-badge{margin-top:13px}
+.sh-sec{margin-top:20px}
+.sh-sec h4{font-size:14px; color:var(--ink); font-weight:800; margin-bottom:8px}
+.sh-sec li{position:relative; padding-left:15px; font-size:14.5px; line-height:1.55; color:var(--ink2); margin-top:7px; font-weight:600}
+.sh-sec li::before{content:""; position:absolute; left:2px; top:8px; width:5px; height:5px; border-radius:50%; background:#C2B6E8}
+.sh-links{display:grid; gap:8px; margin-top:4px}
+.sh-links a{display:flex; align-items:center; justify-content:space-between; padding:13px 15px; border-radius:13px;
+  background:#F8F6F1; border:1px solid var(--line); font-size:14.5px; font-weight:800}
+.sh-links a span{color:var(--violet); font-size:13.5px; font-weight:800}
+.sh-note{margin-top:18px; padding:14px 15px; border-radius:13px; background:#FFF9EE; border:1px solid #F2E5CB;
+  font-size:14px; line-height:1.55; color:#6A3E12; font-weight:600}
+
+@media (min-width:700px){
+  :root{--tabh:0px}
+  .hdr{padding:22px 24px}
+  .brand{font-size:22px}
+  main{padding:20px 24px 40px}
+  .stack{grid-template-columns:1fr 1fr}
+  .chlist{grid-template-columns:1fr 1fr; gap:20px 14px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .tabbar{position:static; max-width:760px; margin:0 auto; border-radius:0 0 16px 16px;
+    border-bottom:1px solid var(--line2); border-top:0; box-shadow:0 2px 10px rgba(30,27,46,.05)}
+  .tab{flex-direction:row; gap:8px; font-size:14.5px; min-height:58px}
+  .tab .ic{font-size:18px}
+  .sheet{left:50%; right:auto; top:50%; bottom:auto; transform:translate(-50%,-50%);
+    width:min(600px,92vw); border-radius:20px; max-height:86vh}
+  .grab{display:none}
+  .check li{grid-template-columns:22px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-row">
+      <div class="brand"><span class="paw">🐾</span><span>냥냥 AI 사무실</span></div>
+      <a class="chatbtn" href="https://chat.gonipro.app" target="_blank" rel="noopener">💬 셋톡</a>
+    </div>
+    <div class="hdr-sub">
+      <span id="hdrDate">2026.11.30 (월)</span>
+      <span class="sep">·</span>
+      <span><b>AI 7인</b> 가동 중</span>
+      <span class="sep">·</span>
+      <span><b id="hdrCh">채널 17</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="메뉴">
+  <button class="tab" role="tab" id="tb-office" aria-controls="p-office" aria-selected="true" data-panel="office">
+    <span class="ic" aria-hidden="true">🏢</span><span>사무실</span></button>
+  <button class="tab" role="tab" id="tb-channel" aria-controls="p-channel" aria-selected="false" data-panel="channel">
+    <span class="ic" aria-hidden="true">📺</span><span>채널</span></button>
+  <button class="tab" role="tab" id="tb-project" aria-controls="p-project" aria-selected="false" data-panel="project">
+    <span class="ic" aria-hidden="true">🚀</span><span>프로젝트</span></button>
+  <button class="tab" role="tab" id="tb-report" aria-controls="p-report" aria-selected="false" data-panel="report">
+    <span class="ic" aria-hidden="true">📊</span><span>성과</span></button>
+</nav>
+
+<main>
+  <!-- 사무실 -->
+  <section class="panel is-on" id="p-office" role="tabpanel" aria-labelledby="tb-office">
+    <figure class="hero" style="margin:0">
+      <img src="assets/office.jpg" width="1500" height="844" fetchpriority="high"
+           alt="보라빛과 크림 톤의 2층 복층 미니어처 오피스 미니어처">
+    </figure>
+
+    <div class="sec">
+      <div class="sec-h"><h2>AI 7인</h2><span class="hint">누르면 상세</span></div>
+      <div class="stack" id="teamList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>내일 아침 체크</h2><span class="hint" id="checkHint">12/1 (화)</span></div>
+      <ul class="card check" id="checkList"></ul>
+    </div>
+  </section>
+
+  <!-- 채널 -->
+  <section class="panel" id="p-channel" role="tabpanel" aria-labelledby="tb-channel">
+    <div class="sec" style="margin-top:4px">
+      <div class="sec-h"><h2>채널 현황</h2><span class="hint" id="chHint">6개 플랫폼 · 17채널</span></div>
+      <div class="filters" id="filterBar" role="group" aria-label="플랫폼"></div>
+      <div id="channelBody"></div>
+    </div>
+  </section>
+
+  <!-- 프로젝트 -->
+  <section class="panel" id="p-project" role="tabpanel" aria-labelledby="tb-project">
+    <div class="sec" style="margin-top:4px">
+      <div class="sec-h"><h2>본업 · 보험</h2><span class="hint">굿리치 RP</span></div>
+      <div class="stack" id="workList"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2>사이드 프로젝트</h2><span class="hint">수익화</span></div>
+      <div class="stack" id="sideList"></div>
+    </div>
+  </section>
+
+  <!-- 성과 -->
+  <section class="panel" id="p-report" role="tabpanel" aria-labelledby="tb-report">
+    <div class="sec" style="margin-top:4px">
+      <div class="sec-h"><h2>성과 요약</h2><span class="hint" id="reportBase">기준 11/30 15:10</span></div>
+      <div class="stats" id="statGrid"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2>유튜브 6채널</h2><span class="hint">구독자 · 최근 편</span></div>
+      <div class="yt" id="ytTable"></div>
+      <div class="lead" id="ytNote"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2>마감 일정</h2><span class="hint">가까운 순</span></div>
+      <ul class="dl" id="deadlineList"></ul>
+    </div>
+    <p class="src" id="srcNote"></p>
+  </section>
+</main>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-bd" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="grab"></div>
+    <div class="sh-top">
+      <div class="ava" id="shAva">🐾</div>
+      <div>
+        <h3 id="shTitle">대장피클</h3>
+        <div class="sub" id="shSub"></div>
+      </div>
+      <button class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sh-badge" id="shBadge"></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
+<script type="application/json" id="officeData">{
+  "updated": "2026-11-30 15:10",
+  "dateLabel": "2026.11.30 (월)",
+  "headline": "7명이 한 사무실에서 일하고 있어요",
+  "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
+  "team": [
+    {
+      "id": "leader",
+      "emoji": "🐾",
+      "name": "대장피클",
+      "tier": "총괄",
+      "handle": "메인폰 · 이보라 님의 AI 비서",
+      "role": "총괄 · 업로드 · 아침 보고 · 블로그 댓글 · 리치노트/전자책",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "EP09·특별편 공개, 미니과학 13편 수정, 월운도사 20호 22:30 예약",
+      "tags": [
+        "월운도사",
+        "1분 몸 공부",
+        "미니과학연구소",
+        "boralee_insu_",
+        "리치노트",
+        "@lili_pick_item"
+      ],
+      "today": [
+        "1분 몸 공부 EP09 「간수치 AST·ALT 100」 08:00 공개",
+        "1분 몸 공부 특별편 「속쓰림인 줄 알았는데 심장마비 신호」 14:55 공개",
+        "미니과학연구소 13편 #shorts 누락·오타 9편 수정 저장 완료",
+        "월운도사 20호 22:30 예약 — 공개 후 본인 댓글 확인 예정",
+        "boralee_insu_ 묵은 댓글 14:15 답글 (3일차)"
+      ],
+      "next": [
+        "월운도사 20호 공개 후 피드 노출 지표 확인 (연속 2~3편 판정)",
+        "미니과학 3~12호 공개 전환 여부 — 보라님 결정 대기",
+        "1분 몸 공부 EP10 제작 착수 (04:30 격일 교대)",
+        "이 대시보드 데이터를 매일 08:00 보고에 맞춰 갱신"
+      ],
+      "links": [
+        {
+          "label": "셋톡 단체방",
+          "url": "https://chat.gonipro.app",
+          "tail": "대화"
+        },
+        {
+          "label": "유튜브 스튜디오",
+          "url": "https://studio.youtube.com/",
+          "tail": "업로드"
+        },
+        {
+          "label": "월운도사 (@wolwoondosa)",
+          "url": "https://www.youtube.com/@wolwoondosa",
+          "tail": "채널"
+        },
+        {
+          "label": "리치노트 스토어",
+          "url": "https://litt.ly/richnote",
+          "tail": "판매"
+        }
+      ],
+      "short": "총괄 · 유튜브 3 · 블로그 2 · 클립·스레드"
+    },
+    {
+      "id": "baby",
+      "emoji": "🐣",
+      "name": "아기피클",
+      "tier": "업무폰",
+      "handle": "@leebola55",
+      "role": "유튜브 3 · 틱톡 2 · 인스타 2 · 요소 제작",
+      "status": {
+        "text": "가동 중",
+        "tone": "amber"
+      },
+      "activity": "요즘 40호 KT 위약금 10:56 공개 · 하루한복 12/1 휴식",
+      "tags": [
+        "@haruhanbok_official",
+        "@what_now_issue",
+        "@boralee_insu",
+        "@ivybosoxaff"
+      ],
+      "today": [
+        "요즘 무슨일이야 40호 「KT 해지 위약금, 오늘 밤 10시 마감」 10:56 공개",
+        "하루한복 유튜브 휴식 결정 → 12/1 04:15 제작·업로드 일시중지 완료",
+        "보험은보라리 01~02호 공개 — 1,024회 · 475회 (첫 이틀)",
+        "건강 요소 10종 심사 제출 완료 (디자인허브)"
+      ],
+      "next": [
+        "하루한복 17호 피드 회복 신호 확인 후 재개 판단",
+        "인스타 @insu_boralee 01호 심의필·캡션 보완",
+        "보험은보라리 03호 16:30 제작 → 18:00 예약"
+      ],
+      "links": [
+        {
+          "label": "요즘 무슨일이야 (@what_now_issue)",
+          "url": "https://www.youtube.com/@what_now_issue",
+          "tail": "채널"
+        },
+        {
+          "label": "보험은보라리 (@boralee_insu)",
+          "url": "https://www.youtube.com/@boralee_insu",
+          "tail": "채널"
+        },
+        {
+          "label": "하루한복 (@haruhanbok_official)",
+          "url": "https://www.youtube.com/@haruhanbok_official",
+          "tail": "채널"
+        }
+      ],
+      "short": "유튜브 3 · 틱톡 2 · 인스타 2"
+    },
+    {
+      "id": "gpt",
+      "emoji": "✍️",
+      "name": "챗GPT",
+      "tier": "글·카피",
+      "handle": "블로그 원고 · 홍보 카피 · 표지/썸네일 일러스트",
+      "role": "블로그 원고 · 홍보 카피 · 표지·썸네일 일러스트",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "08:00 원고 루틴 · 공구형 썸네일 프롬프트 기준 적용",
+      "tags": [
+        "블로그 원고",
+        "썸네일 프롬프트",
+        "크몽 카피",
+        "핸들러스"
+      ],
+      "today": [
+        "블로그 원고 루틴 유지 — 08:00 원고 전달, 발행은 보라님이 직접",
+        "공구 피드형 썸네일 기준 적용 (상단 2/3 실사 여백 + 좌하단 4줄 위계)",
+        "크몽 상세·홍보 카피 초안 작성"
+      ],
+      "next": [
+        "12/1 블로그 원고 3건 (클로드 주제 기반)",
+        "보험은보라리 03호 썸네일 카피 2안",
+        "핸들러스 리모컨 권한 확인 후 브라우저 작업 위임"
+      ],
+      "links": [
+        {
+          "label": "ChatGPT",
+          "url": "https://chat.openai.com/",
+          "tail": "열기"
+        }
+      ],
+      "short": "블로그 원고 · 카피 · 썸네일"
+    },
+    {
+      "id": "claude",
+      "emoji": "🧠",
+      "name": "클로드",
+      "tier": "대본·개발",
+      "handle": "클로드 / 클로드 코드",
+      "role": "유튜브 대본·기획 · 보험/보라원 프로그램 개발",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "12/1 하루한복·미니과학 대본, 보라원 프로그램 개발",
+      "tags": [
+        "숏폼 대본",
+        "주제·키워드",
+        "보라원 개발",
+        "블로그 주제"
+      ],
+      "today": [
+        "12/1 하루한복 대본 · 미니과학 13편 대본 공용 드라이브 업로드",
+        "블로그 주제·핫 키워드 22:00 전달 담당",
+        "보라원(보장분석) 프로그램 개발 진행"
+      ],
+      "next": [
+        "12/2 대본 루틴 이어서 (22:00 주제 → 대본)",
+        "보라원 프로그램 다음 화면 설계",
+        "디자인허브·툴디 업로드용 요소 시안"
+      ],
+      "links": [
+        {
+          "label": "Claude",
+          "url": "https://claude.ai/",
+          "tail": "열기"
+        },
+        {
+          "label": "구글 드라이브 (AI센터)",
+          "url": "https://drive.google.com/drive/my-drive",
+          "tail": "자료"
+        }
+      ],
+      "short": "대본 · 기획 · 보라원 개발"
+    },
+    {
+      "id": "muse",
+      "emoji": "🎬",
+      "name": "뮤즈",
+      "tier": "영상",
+      "handle": "실사 숏폼 영상 · 고품질 비주얼",
+      "role": "실사 숏폼 영상 · 고품질 비주얼",
+      "status": {
+        "text": "대기",
+        "tone": "violet"
+      },
+      "activity": "금전수 7초 릴스 소재 완료 · 실사 스틸 파일럿",
+      "tags": [
+        "실사 릴스",
+        "7초 루프",
+        "스틸→영상"
+      ],
+      "today": [
+        "월운도사 금전수 7초 릴스 소재 (무자막·헤드라인본) 제작 완료",
+        "실사 인물 스틸 + 줌/패닝 + 중앙 자막 방식 파일럿"
+      ],
+      "next": [
+        "월운도사·미니과학 실사 릴스 적용 테스트",
+        "립싱크 실사 모델은 미연결 — 필요 시 대안 협의"
+      ],
+      "links": [],
+      "short": "실사 숏폼 영상 · 비주얼"
+    },
+    {
+      "id": "vooy",
+      "emoji": "📅",
+      "name": "부이",
+      "tier": "Vooy",
+      "handle": "회의록 정리 · 구글 캘린더 일정",
+      "role": "회의록 정리 · 구글 캘린더 일정",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "셋톡 회의록 → 캘린더 등록 · 3일 주기 회의 관리",
+      "tags": [
+        "회의록",
+        "구글 캘린더",
+        "3일 회의"
+      ],
+      "today": [
+        "셋톡 회의록 정리 → 구글 캘린더 일정 등록",
+        "3일 주기 회의(조회수·쿠파스) 일정 관리"
+      ],
+      "next": [
+        "12월 마감 일정(12/2 · 12/15 · 12/18) 캘린더 반영 확인",
+        "이번 주 회의 일정 확정"
+      ],
+      "links": [
+        {
+          "label": "Google 캘린더",
+          "url": "https://calendar.google.com/",
+          "tail": "일정"
+        }
+      ],
+      "short": "회의록 · 구글 캘린더"
+    },
+    {
+      "id": "nlm",
+      "emoji": "📚",
+      "name": "노트북LM",
+      "tier": "분석",
+      "handle": "인스타·유튜브 레퍼런스 심층 분석",
+      "role": "인스타·유튜브 레퍼런스 심층 분석",
+      "status": {
+        "text": "바로가기",
+        "tone": "violet"
+      },
+      "activity": "레퍼런스 소스 정리 · 분석 결과 전달 흐름",
+      "tags": [
+        "레퍼런스 분석",
+        "벤치마킹",
+        "딥리서치"
+      ],
+      "today": [
+        "레퍼런스 채널·릴스 분석 소스 정리",
+        "분석 결과를 셋톡·대시보드로 넘기는 흐름 정리"
+      ],
+      "next": [
+        "월운도사·1분 몸 공부 레퍼런스 20개 딥리서치",
+        "벤치마킹 리포트 요약 → 대장피클 전달"
+      ],
+      "links": [
+        {
+          "label": "NotebookLM",
+          "url": "https://notebooklm.google.com/",
+          "tail": "열기"
+        }
+      ],
+      "note": "노트북LM은 외부 구글 서비스라 셋톡 단체방에 자동 입장은 되지 않습니다. 이 대시보드의 바로가기와 '분석 결과 붙여넣기' 흐름으로 연결합니다.",
+      "short": "레퍼런스 심층 분석"
+    }
+  ],
+  "morning": [
+    {
+      "t": "KT 해지 위약금 환급 신청 완료",
+      "n": "오늘 22:00 마감 · 본인 직접 신청"
+    },
+    {
+      "t": "월운도사 20호 (11/30 22:30) 조회 확인",
+      "n": "피드 노출 회복 신호인지"
+    },
+    {
+      "t": "하루한복 12/1 04:15 휴식 유지 확인",
+      "n": "재개는 피드 회복 후"
+    },
+    {
+      "t": "보험은보라리 03호 18:00 예약 확인",
+      "n": "제작 16:30 → 예약 18:00"
+    },
+    {
+      "t": "디자인허브 심사 결과 확인",
+      "n": "대기 20/20 · 최대 10일"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "all",
+      "label": "전체",
+      "icon": "🗂"
+    },
+    {
+      "id": "youtube",
+      "label": "유튜브",
+      "icon": "▶️"
+    },
+    {
+      "id": "blog",
+      "label": "블로그",
+      "icon": "✍️"
+    },
+    {
+      "id": "clip",
+      "label": "네이버 클립",
+      "icon": "🎬"
+    },
+    {
+      "id": "tiktok",
+      "label": "틱톡",
+      "icon": "🎵"
+    },
+    {
+      "id": "instagram",
+      "label": "인스타",
+      "icon": "📸"
+    },
+    {
+      "id": "threads",
+      "label": "스레드",
+      "icon": "🧵"
+    }
+  ],
+  "channels": [
+    {
+      "platform": "youtube",
+      "name": "월운도사",
+      "handle": "@wolwoondosa",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "예약",
+        "tone": "violet"
+      },
+      "note": "20호 22:30 예약 — 풍수·개운템 편",
+      "metric": "구독 41명",
+      "url": "https://www.youtube.com/@wolwoondosa"
+    },
+    {
+      "platform": "youtube",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "EP09 + 특별편(심장마비 신호) 공개",
+      "metric": "구독 13명",
+      "url": "https://www.youtube.com/@body_study_1"
+    },
+    {
+      "platform": "youtube",
+      "name": "미니과학연구소",
+      "handle": "@mini_mini_lab",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "수정 완료",
+        "tone": "amber"
+      },
+      "note": "12호 완료 · 13편 #shorts 수정 · 3~12호 공개 대기",
+      "metric": "구독 1명",
+      "url": "https://www.youtube.com/@mini_mini_lab"
+    },
+    {
+      "platform": "youtube",
+      "name": "보험은보라리",
+      "handle": "@boralee_insu",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "01~02호 공개 — 1,024회 · 475회",
+      "metric": "구독 2명",
+      "url": "https://www.youtube.com/@boralee_insu"
+    },
+    {
+      "platform": "youtube",
+      "name": "하루한복",
+      "handle": "@haruhanbok_official",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "휴식",
+        "tone": "rose"
+      },
+      "note": "12/1 04:15 제작·업로드 일시중지",
+      "metric": "구독 23명",
+      "url": "https://www.youtube.com/@haruhanbok_official"
+    },
+    {
+      "platform": "youtube",
+      "name": "요즘 무슨일이야",
+      "handle": "@what_now_issue",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "40호 KT 위약금 환급 마감 10:56 공개",
+      "metric": "구독 21명",
+      "url": "https://www.youtube.com/@what_now_issue"
+    },
+    {
+      "platform": "blog",
+      "name": "보험 블로그",
+      "handle": "boralee_insu_",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "정상",
+        "tone": "green"
+      },
+      "note": "저품질 해제 확인 · 묵은 댓글 답글 관리",
+      "metric": "묵은 댓글 답글 중",
+      "url": "https://blog.naver.com/boralee_insu_",
+      "platTag": "네이버 블로그",
+      "ownerNote": "원고·댓글 담당 · 발행은 보라님 직접"
+    },
+    {
+      "platform": "blog",
+      "name": "생활꿀팁 블로그",
+      "handle": "today_lunch_log",
+      "owner": "보라님 직접",
+      "ownerTone": "me",
+      "status": {
+        "text": "일시정지",
+        "tone": "rose"
+      },
+      "note": "'꿀팁 정보통' 전환 후 루틴 정지",
+      "metric": "11-20 글 미노출",
+      "url": "https://blog.naver.com/today_lunch_log",
+      "platTag": "네이버 블로그"
+    },
+    {
+      "platform": "blog",
+      "platTag": "네이버 블로그",
+      "name": "오늘도좋은날",
+      "handle": "ggooddayy.blogspot.com",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "연재 중",
+        "tone": "green"
+      },
+      "note": "1분 몸 공부 EP 연재 (EP14까지) · 애드센스 재검토 12/10 10:00",
+      "metric": "글 30편 목표",
+      "url": "https://ggooddayy.blogspot.com/"
+    },
+    {
+      "platform": "clip",
+      "platTag": "네이버 클립",
+      "name": "1분 몸 공부",
+      "handle": "wontyoubrjh · victo_leee",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "ownerNote": "영상·제목·태그 복사용으로 전달",
+      "status": {
+        "text": "전달",
+        "tone": "violet"
+      },
+      "note": "EP08까지 예약 · 클립 챌린지 4주차 3/3",
+      "metric": "EP09 준비",
+      "url": ""
+    },
+    {
+      "platform": "tiktok",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "특별편 공개",
+      "metric": "—",
+      "url": "https://www.tiktok.com/@body_study_1"
+    },
+    {
+      "platform": "tiktok",
+      "name": "하루한복",
+      "handle": "@ivybosoxaff",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "amber"
+      },
+      "note": "17호 83뷰 — 숏폼 노출 회복 대기",
+      "metric": "83뷰",
+      "url": "https://www.tiktok.com/@ivybosoxaff"
+    },
+    {
+      "platform": "instagram",
+      "name": "월운도사",
+      "handle": "@wolwon_dosa",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "게시",
+        "tone": "green"
+      },
+      "note": "5일차 + 리스트 릴스",
+      "metric": "—",
+      "url": "https://www.instagram.com/wolwon_dosa/"
+    },
+    {
+      "platform": "instagram",
+      "name": "보험은보라리",
+      "handle": "@insu_boralee",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "수정 게시",
+        "tone": "amber"
+      },
+      "note": "01호 수정 게시",
+      "metric": "—",
+      "url": "https://www.instagram.com/insu_boralee/"
+    },
+    {
+      "platform": "instagram",
+      "name": "미니과학연구소",
+      "handle": "@why_261120",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "보류",
+        "tone": "violet"
+      },
+      "note": "계정 목록 미확인 — 릴스 준비만 완료",
+      "metric": "—",
+      "url": "https://www.instagram.com/why_261120/"
+    },
+    {
+      "platform": "threads",
+      "name": "리치노트 홍보",
+      "handle": "@lili_pick_item",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "매일",
+        "tone": "green"
+      },
+      "note": "12:30 · 20:30 리치노트 글 운영",
+      "metric": "1일 2회",
+      "url": "https://www.threads.net/@lili_pick_item"
+    },
+    {
+      "platform": "threads",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "보라님 직접",
+      "ownerTone": "me",
+      "status": {
+        "text": "문구 준비",
+        "tone": "violet"
+      },
+      "note": "보라님이 직접 게시할 문구 준비",
+      "metric": "—",
+      "url": "https://www.threads.net/@body_study_1",
+      "ownerNote": "문구 준비는 대장피클 · 게시는 보라님"
+    }
+  ],
+  "work": [
+    {
+      "emoji": "⚙️",
+      "name": "보장분석 프로그램",
+      "desc": "보라원 · 클로드 코드로 개발",
+      "progress": 45,
+      "status": {
+        "text": "개발 중",
+        "tone": "amber"
+      },
+      "points": [
+        "보장분석 흐름 정리 · 화면 설계",
+        "클로드 코드로 단계 개발",
+        "RP 상담에 바로 쓰는 구조"
+      ],
+      "link": null
+    },
+    {
+      "emoji": "🗂",
+      "name": "개척 CRM · 총람",
+      "desc": "중개사·병원 전수 총람 672개소",
+      "progress": 80,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "총람 개정판 672개소 유지",
+        "CRM 모바일 웹앱 · 구글 시트 DB",
+        "문의 오면 홈페이지·블로그로 연결"
+      ],
+      "link": null
+    },
+    {
+      "emoji": "🌐",
+      "name": "RP 홈페이지",
+      "desc": "nangfejange.github.io",
+      "progress": 90,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "심의필 반영 · GitHub Pages 배포",
+        "카카오 채널 상담 연결",
+        "최신 소식 반영 대기"
+      ],
+      "link": {
+        "label": "홈페이지 열기",
+        "url": "https://nangfejange.github.io/"
+      }
+    },
+    {
+      "emoji": "🥕",
+      "name": "당근 비즈프로필",
+      "desc": "보험설계사 이보라",
+      "progress": 70,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "비즈프로필 소식 발행",
+        "홈페이지 링크 연결",
+        "이웃 소통은 보라님 직접"
+      ],
+      "link": {
+        "label": "당근 열기",
+        "url": "https://www.daangn.com/"
+      }
+    },
+    {
+      "emoji": "📑",
+      "name": "증권 파일철 · 일배책",
+      "desc": "RP 상담 인쇄물",
+      "progress": 85,
+      "status": {
+        "text": "인쇄 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "앞장 4면 인쇄용 PDF · 편집용 PPTX 완성",
+        "일상생활배상책임 인포그래픽 근거 대조 수정본",
+        "최종 인쇄본 확정 대기"
+      ],
+      "link": null
+    }
+  ],
+  "side": [
+    {
+      "emoji": "📚",
+      "name": "리치노트 · 전자책",
+      "desc": "litt.ly/richnote · 3종 판매 중",
+      "progress": 72,
+      "status": {
+        "text": "판매 중",
+        "tone": "green"
+      },
+      "points": [
+        "플래너 3종 판매 (각 5,900원)",
+        "부자노트 v7 · 81칸 실행서 v6 완성",
+        "크몽 1만 원 번들 등록 준비"
+      ],
+      "link": {
+        "label": "리치노트 스토어",
+        "url": "https://litt.ly/richnote"
+      }
+    },
+    {
+      "emoji": "🌍",
+      "name": "아마존 KDP · 페이오니아",
+      "desc": "그림책 1·3·4권",
+      "progress": 60,
+      "status": {
+        "text": "정산 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "그림책 1·3·4권 초안·프리뷰 완료",
+        "페이오니아 주소 증빙 제출 완료",
+        "승인 후 Publish 전환"
+      ],
+      "link": {
+        "label": "Amazon KDP",
+        "url": "https://kdp.amazon.com/"
+      }
+    },
+    {
+      "emoji": "🎨",
+      "name": "미리캔버스 디자인허브 · 툴디",
+      "desc": "AI 요소 판매",
+      "progress": 33,
+      "status": {
+        "text": "심사 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "승인 10종 · 사용 0건 · 수익 0원",
+        "심사 대기 20/20 · 제출 예정 10",
+        "소상공인·유치원·어린이안전 대기 · 정산 계좌 승인"
+      ],
+      "link": {
+        "label": "디자인허브",
+        "url": "https://designhub.miricanvas.com/"
+      }
+    },
+    {
+      "emoji": "🛒",
+      "name": "G마켓 큐레이터",
+      "desc": "매일 22:20 셋톡 전달",
+      "progress": 55,
+      "status": {
+        "text": "매일 루틴",
+        "tone": "green"
+      },
+      "points": [
+        "22:20 링크 정리 → 셋톡 전달",
+        "원고는 보라님이 직접 발행",
+        "쿠팡파트너스 직접 접속은 하지 않음"
+      ],
+      "link": {
+        "label": "셋톡 단체방",
+        "url": "https://chat.gonipro.app"
+      }
+    }
+  ],
+  "report": {
+    "stats": [
+      {
+        "label": "유튜브 6채널 구독자",
+        "value": "101",
+        "unit": "명",
+        "note": "월운도사 41명"
+      },
+      {
+        "label": "최근 최고 조회 편",
+        "value": "1,054",
+        "unit": "회",
+        "note": "요즘 무슨일이야"
+      },
+      {
+        "label": "디자인허브 수익",
+        "value": "0",
+        "unit": "원",
+        "note": "승인 10종 · 사용 0건"
+      },
+      {
+        "label": "리치노트 판매",
+        "value": "3",
+        "unit": "종",
+        "note": "크몽 번들 준비"
+      }
+    ],
+    "youtube": [
+      {
+        "name": "월운도사",
+        "handle": "@wolwoondosa",
+        "subs": "41",
+        "latest": "0",
+        "latestNote": "11/29 화장실 편",
+        "best": "1,741",
+        "bestNote": "11/16"
+      },
+      {
+        "name": "1분 몸 공부",
+        "handle": "@body_study_1",
+        "subs": "13",
+        "latest": "8",
+        "latestNote": "11/30 특별편",
+        "best": "1,284",
+        "bestNote": "11/16"
+      },
+      {
+        "name": "미니과학연구소",
+        "handle": "@mini_mini_lab",
+        "subs": "1",
+        "latest": "4",
+        "latestNote": "11/30 금전수 편",
+        "best": "56",
+        "bestNote": "11/21"
+      },
+      {
+        "name": "보험은보라리",
+        "handle": "@boralee_insu",
+        "subs": "2",
+        "latest": "1,024",
+        "latestNote": "11/29 01호",
+        "best": "1,024",
+        "bestNote": "11/29"
+      },
+      {
+        "name": "하루한복",
+        "handle": "@haruhanbok_official",
+        "subs": "23",
+        "latest": "1",
+        "latestNote": "11/29 편",
+        "best": "1,495",
+        "bestNote": "11/20"
+      },
+      {
+        "name": "요즘 무슨일이야",
+        "handle": "@what_now_issue",
+        "subs": "21",
+        "latest": "6",
+        "latestNote": "11/30 삼성전자 편",
+        "best": "1,054",
+        "bestNote": "11/29"
+      }
+    ],
+    "ytNote": "<b>읽는 법</b> — 11/22 이후 숏츠 피드 노출이 끊긴 채널은 월운도사·하루한복·미니과학 3개(최근 편 0~7회). 보험은보라리·요즘 무슨일이야는 정상 유입(475~1,054회). 2~3편 연속 노출이 붙는지로 회복을 판정합니다.",
+    "cards": [
+      {
+        "emoji": "📚",
+        "name": "리치노트 · 크몽",
+        "desc": "3종 판매 → 번들 확장",
+        "progress": 72,
+        "status": {
+          "text": "판매 중",
+          "tone": "green"
+        },
+        "points": [
+          "플래너 3종 판매 중",
+          "부자노트 v7 · 81칸 v6 완성",
+          "크몽 1만 원 번들 준비"
+        ],
+        "link": {
+          "label": "리치노트",
+          "url": "https://litt.ly/richnote"
+        }
+      },
+      {
+        "emoji": "🎨",
+        "name": "디자인허브",
+        "desc": "승인 10 · 대기 20/20",
+        "progress": 33,
+        "status": {
+          "text": "수익 0원",
+          "tone": "amber"
+        },
+        "points": [
+          "승인 10종 · 사용 0건",
+          "심사 대기 20/20 (최대 10일)",
+          "정산 계좌 승인 완료"
+        ],
+        "link": {
+          "label": "성과 요약",
+          "url": "https://designhub.miricanvas.com/ko/achievement/summary"
+        }
+      },
+      {
+        "emoji": "🌍",
+        "name": "KDP · 페이오니아",
+        "desc": "그림책 1·3·4권 대기",
+        "progress": 60,
+        "status": {
+          "text": "정산 대기",
+          "tone": "amber"
+        },
+        "points": [
+          "초안 3권 프리뷰 완료",
+          "주소 증빙 제출 완료",
+          "승인 후 Publish"
+        ],
+        "link": {
+          "label": "KDP",
+          "url": "https://kdp.amazon.com/"
+        }
+      },
+      {
+        "emoji": "🛒",
+        "name": "G마켓 큐레이터",
+        "desc": "매일 22:20 루틴",
+        "progress": 55,
+        "status": {
+          "text": "매일",
+          "tone": "green"
+        },
+        "points": [
+          "링크 정리 → 셋톡 전달",
+          "원고는 보라님 직접 발행"
+        ],
+        "link": {
+          "label": "셋톡",
+          "url": "https://chat.gonipro.app"
+        }
+      }
+    ],
+    "deadlines": [
+      {
+        "when": "11/30 (오늘) 22:00",
+        "what": "KT 해지 위약금 환급 신청 마감",
+        "note": "본인 직접 신청 · 온라인 09:00~22:00",
+        "hot": true
+      },
+      {
+        "when": "11/30 (오늘)",
+        "what": "도서구입비 처리",
+        "note": "오늘 안에 정리",
+        "hot": true
+      },
+      {
+        "when": "12/02 (수)",
+        "what": "세종시교육청 신세계상품권 설문 마감",
+        "note": "응모 완료 · 발표 대기",
+        "hot": false
+      },
+      {
+        "when": "12/15 (화)",
+        "what": "네이버 클립 크리에이터 모집 마감",
+        "note": "참고 일정",
+        "hot": false
+      },
+      {
+        "when": "12/18 (금)",
+        "what": "맥북 네오 경품 발표",
+        "note": "응모 완료 · 결과만 확인",
+        "hot": false
+      }
+    ],
+    "source": "데이터 기준 2026-11-30 15:10 · 유튜브 구독자·조회수는 공개 채널 화면 실측, 나머지는 사무실 내부 진행 기록입니다. 매일 아침 8시 보고 때 대장피클이 status.json만 갱신하면 이 화면이 자동으로 바뀝니다."
+  }
+}</script>
+<script>
+(function(){
+  "use strict";
+  var FALLBACK = JSON.parse(document.getElementById("officeData").textContent);
+  var filter = "all";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+  function badge(st){ return st ? '<span class="badge ' + esc(st.tone) + '">' + esc(st.text) + "</span>" : ""; }
+
+  /* ══════════════════════════════════════════════════════════════
+     화면 그리기 — status.json을 읽어 여기로 들어옵니다.
+     ══════════════════════════════════════════════════════════════ */
+  function render(D){
+    $("hdrDate").textContent = D.dateLabel;
+    $("hdrCh").textContent = "채널 " + D.channels.length;
+    $("chHint").textContent = (D.platforms.length - 1) + "개 플랫폼 · " + D.channels.length + "채널";
+    $("reportBase").textContent = "기준 " + D.updated;
+    $("srcNote").textContent = D.report.source;
+
+    /* ── AI 7인 ── */
+    var team = $("teamList"); team.innerHTML = "";
+    D.team.forEach(function(m){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "item";
+      b.setAttribute("data-boss", m.id === "leader" ? "1" : "0");
+      b.innerHTML =
+        '<span class="ava" aria-hidden="true">' + esc(m.emoji) + "</span>" +
+        "<span><span class=\"t\">" + esc(m.name) + "</span>" +
+        '<span class="one">' + esc(m.short || m.role) + "</span></span>" +
+        '<span class="end">' + badge(m.status) + '</span>';
+      b.addEventListener("click", function(){ openTeam(m); });
+      team.appendChild(b);
+    });
+
+    /* ── 체크리스트 ── */
+    var cl = $("checkList"); cl.innerHTML = "";
+    D.morning.forEach(function(it, i){
+      var li = document.createElement("li");
+      if (/22:00|마감/.test(it.n)) li.className = "hot";
+      li.innerHTML = '<span class="num">' + (i + 1) + "</span>" +
+        '<span class="txt">' + esc(it.t) + '<span class="sub">' + esc(it.n) + "</span></span>";
+      cl.appendChild(li);
+    });
+
+    /* ── 채널 ── */
+    var fb = $("filterBar"); fb.innerHTML = "";
+    D.platforms.forEach(function(p){
+      var n = p.id === "all" ? D.channels.length : D.channels.filter(function(c){ return c.platform === p.id; }).length;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", p.id === filter ? "true" : "false");
+      b.innerHTML = esc(p.icon) + " " + esc(p.label) + " " + n;
+      b.addEventListener("click", function(){ filter = p.id; render(D); });
+      fb.appendChild(b);
+    });
+    drawChannels(D);
+
+    /* ── 프로젝트 ── */
+    drawProjects("workList", D.work, "work");
+    drawProjects("sideList", D.side, "side");
+
+    /* ── 성과 ── */
+    var sg = $("statGrid"); sg.innerHTML = "";
+    D.report.stats.forEach(function(s){
+      var el = document.createElement("div");
+      el.className = "tile";
+      el.innerHTML = '<div class="lbl">' + esc(s.label) + '</div><div class="val">' + esc(s.value) +
+        "<small>" + esc(s.unit) + '</small></div><div class="note">' + esc(s.note) + "</div>";
+      sg.appendChild(el);
+    });
+
+    $("ytTable").innerHTML =
+      '<div class="yt-row head"><div class="nm">채널</div><div class="num">구독자</div><div class="num">최근 편 조회</div></div>' +
+      D.report.youtube.map(function(y){
+        return '<div class="yt-row"><div><div class="nm">' + esc(y.name) + '</div><div class="hd">' + esc(y.handle) + "</div></div>" +
+          '<div class="num">' + esc(y.subs) + '<span class="u">명</span></div>' +
+          '<div class="num">' + esc(y.latest) + "<small>" + esc(y.latestNote) + "</small></div></div>";
+      }).join("");
+    $("ytNote").innerHTML = D.report.ytNote;
+
+    var dl = $("deadlineList"); dl.innerHTML = "";
+    D.report.deadlines.forEach(function(d){
+      var li = document.createElement("li");
+      if (d.hot) li.className = "hot";
+      li.innerHTML = '<div class="w">' + esc(d.when) + '</div><div class="t">' + esc(d.what) +
+        '</div><div class="n">' + esc(d.note) + "</div>";
+      dl.appendChild(li);
+    });
+  }
+
+  function drawChannels(D){
+    var body = $("channelBody"); body.innerHTML = "";
+    var visible = D.channels.filter(function(c){ return filter === "all" || c.platform === filter; });
+
+    /* 담당 요약 — 지금 보이는 채널 기준 */
+    var cnt = { main: 0, baby: 0, me: 0 };
+    visible.forEach(function(c){ if (cnt[c.ownerTone] != null) cnt[c.ownerTone]++; });
+    var sum = document.createElement("div");
+    sum.className = "own-sum";
+    sum.innerHTML =
+      '<span class="s-lead">담당 AI</span>' +
+      '<span class="s-main">🐾 대장피클 ' + cnt.main + "</span>" +
+      '<span class="s-baby">🐣 아기피클 ' + cnt.baby + "</span>" +
+      (cnt.me ? '<span class="s-me">👤 보라님 직접 ' + cnt.me + "</span>" : "");
+    body.appendChild(sum);
+
+    D.platforms.filter(function(p){ return p.id !== "all" && (filter === "all" || filter === p.id); })
+      .forEach(function(p){
+        var list = visible.filter(function(c){ return c.platform === p.id; });
+        if (!list.length) return;
+        var head = document.createElement("div");
+        head.className = "plat";
+        head.innerHTML = '<span aria-hidden="true">' + p.icon + "</span><span>" + esc(p.label) +
+          '</span><span class="cnt">' + list.length + "</span>";
+        body.appendChild(head);
+        var grid = document.createElement("div");
+        grid.className = "chlist";
+        list.forEach(function(c){
+          var tone = c.ownerTone || "main";
+          var el = document.createElement(c.url ? "a" : "div");
+          el.className = "ch";
+          if (c.url) {
+            el.href = c.url; el.target = "_blank"; el.rel = "noopener";
+          }
+          el.innerHTML =
+            '<span class="owner ' + esc(tone) + '">' + esc(c.owner || "대장피클") + "</span>" +
+            '<div class="ch-top"><div><div class="ch-name">' + esc(c.name) +
+              '<span class="ch-plat">' + esc(c.platTag || p.label) + "</span></div>" +
+              '<div class="ch-handle">' + esc(c.handle) + "</div></div>" + badge(c.status) + "</div>" +
+            '<div class="ch-note">' + esc(c.note) + "</div>" +
+            (c.ownerNote ? '<div class="ch-mine">' + esc(c.ownerNote) + "</div>" : "") +
+            '<div class="ch-go">' + esc(c.metric) + (c.url ? " · 열기 ↗" : "") + "</div>";
+          var wrapEl = document.createElement("div");
+          wrapEl.className = "chwrap";
+          wrapEl.appendChild(el);
+          grid.appendChild(wrapEl);
+        });
+        body.appendChild(grid);
+      });
+  }
+
+  function drawProjects(target, list, kind){
+    var g = $(target); g.innerHTML = "";
+    list.forEach(function(p){
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "proj";
+      el.innerHTML =
+        '<div class="head"><span class="nm">' + esc(p.emoji) + " " + esc(p.name) + "</span>" + badge(p.status) + "</div>" +
+        '<div class="sub">' + esc(p.desc) + "</div>" +
+        '<div class="bar"><i style="width:' + Math.max(0, Math.min(100, p.progress)) + '%"></i></div>';
+      el.addEventListener("click", function(){
+        var links = p.link ? [{ label: p.link.label, url: p.link.url, tail: "열기" }] : [];
+        openSheet({
+          emoji: p.emoji, title: p.name, sub: p.desc, badge: p.status,
+          sections: [{ h: "진행 내용", items: p.points }], links: links
+        });
+      });
+      g.appendChild(el);
+    });
+  }
+
+  /* ── 상세 시트 ── */
+  var wrap = $("sheetWrap"), lastFocus = null;
+  function openSheet(o){
+    lastFocus = document.activeElement;
+    $("shAva").textContent = o.emoji || "🐾";
+    $("shAva").style.background = o.boss ? "linear-gradient(135deg,#F1EBFF,#DCD1FF)" : "";
+    $("shAva").style.boxShadow = o.boss ? "inset 0 0 0 2px #9174FF" : "";
+    $("shTitle").textContent = o.title;
+    $("shSub").textContent = o.sub || "";
+    $("shBadge").innerHTML = badge(o.badge);
+    var html = "";
+    (o.sections || []).forEach(function(s){
+      if (!s.items || !s.items.length) return;
+      html += '<div class="sh-sec"><h4>' + esc(s.h) + "</h4><ul>" +
+        s.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+    });
+    if (o.links && o.links.length){
+      html += '<div class="sh-sec"><h4>바로가기</h4><div class="sh-links">' +
+        o.links.map(function(l){
+          return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) +
+            "<span>" + esc(l.tail || "열기") + " ↗</span></a>";
+        }).join("") + "</div></div>";
+    }
+    if (o.note) html += '<div class="sh-note">' + esc(o.note) + "</div>";
+    $("shBody").innerHTML = html;
+    wrap.classList.add("on");
+    wrap.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    wrap.querySelector(".sheet").scrollTop = 0;
+  }
+  function closeSheet(){
+    wrap.classList.remove("on");
+    wrap.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function openTeam(m){
+    openSheet({
+      emoji: m.emoji, title: m.name, badge: m.status, boss: m.id === "leader",
+      sub: (m.short || m.role) + (m.handle && m.handle.charAt(0) === "@" ? " · " + m.handle : ""),
+      sections: [
+        { h: "최근 진행", items: m.today },
+        { h: "대기 작업", items: m.next }
+      ],
+      links: m.links, note: m.note
+    });
+  }
+
+  wrap.addEventListener("click", function(e){
+    if (e.target.closest("[data-close]")) closeSheet();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && wrap.classList.contains("on")) closeSheet();
+  });
+
+  /* ── 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = { office: $("p-office"), channel: $("p-channel"), project: $("p-project"), report: $("p-report") };
+  function go(name){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-panel") === name ? "true" : "false"); });
+    Object.keys(panels).forEach(function(k){ panels[k].classList.toggle("is-on", k === name); });
+    window.scrollTo(0, 0);
+    try { history.replaceState(null, "", "#" + name); } catch(err){}
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ go(t.getAttribute("data-panel")); }); });
+
+  /* ── 첫 렌더: 인라인 폴백 → status.json 자동 갱신 ── */
+  render(FALLBACK);
+  var h = (location.hash || "").replace("#", "");
+  if (panels[h]) go(h);
+
+  fetch("./status.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("status.json " + r.status); return r.json(); })
+    .then(function(d){
+      if (d && d.team && d.team.length && d.channels) { render(d); }
+    })
+    .catch(function(){ /* 폴백 데이터 유지 */ });
+})();
+</script>
+</body>
+</html>

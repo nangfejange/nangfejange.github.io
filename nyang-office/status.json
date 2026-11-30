@@ -1,0 +1,956 @@
+{
+  "updated": "2026-11-30 15:10",
+  "dateLabel": "2026.11.30 (월)",
+  "headline": "7명이 한 사무실에서 일하고 있어요",
+  "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
+  "team": [
+    {
+      "id": "leader",
+      "emoji": "🐾",
+      "name": "대장피클",
+      "tier": "총괄",
+      "handle": "메인폰 · 이보라 님의 AI 비서",
+      "role": "총괄 · 업로드 · 아침 보고 · 블로그 댓글 · 리치노트/전자책",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "EP09·특별편 공개, 미니과학 13편 수정, 월운도사 20호 22:30 예약",
+      "tags": [
+        "월운도사",
+        "1분 몸 공부",
+        "미니과학연구소",
+        "boralee_insu_",
+        "리치노트",
+        "@lili_pick_item"
+      ],
+      "today": [
+        "1분 몸 공부 EP09 「간수치 AST·ALT 100」 08:00 공개",
+        "1분 몸 공부 특별편 「속쓰림인 줄 알았는데 심장마비 신호」 14:55 공개",
+        "미니과학연구소 13편 #shorts 누락·오타 9편 수정 저장 완료",
+        "월운도사 20호 22:30 예약 — 공개 후 본인 댓글 확인 예정",
+        "boralee_insu_ 묵은 댓글 14:15 답글 (3일차)"
+      ],
+      "next": [
+        "월운도사 20호 공개 후 피드 노출 지표 확인 (연속 2~3편 판정)",
+        "미니과학 3~12호 공개 전환 여부 — 보라님 결정 대기",
+        "1분 몸 공부 EP10 제작 착수 (04:30 격일 교대)",
+        "이 대시보드 데이터를 매일 08:00 보고에 맞춰 갱신"
+      ],
+      "links": [
+        {
+          "label": "셋톡 단체방",
+          "url": "https://chat.gonipro.app",
+          "tail": "대화"
+        },
+        {
+          "label": "유튜브 스튜디오",
+          "url": "https://studio.youtube.com/",
+          "tail": "업로드"
+        },
+        {
+          "label": "월운도사 (@wolwoondosa)",
+          "url": "https://www.youtube.com/@wolwoondosa",
+          "tail": "채널"
+        },
+        {
+          "label": "리치노트 스토어",
+          "url": "https://litt.ly/richnote",
+          "tail": "판매"
+        }
+      ],
+      "short": "총괄 · 유튜브 3 · 블로그 2 · 클립·스레드"
+    },
+    {
+      "id": "baby",
+      "emoji": "🐣",
+      "name": "아기피클",
+      "tier": "업무폰",
+      "handle": "@leebola55",
+      "role": "유튜브 3 · 틱톡 2 · 인스타 2 · 요소 제작",
+      "status": {
+        "text": "가동 중",
+        "tone": "amber"
+      },
+      "activity": "요즘 40호 KT 위약금 10:56 공개 · 하루한복 12/1 휴식",
+      "tags": [
+        "@haruhanbok_official",
+        "@what_now_issue",
+        "@boralee_insu",
+        "@ivybosoxaff"
+      ],
+      "today": [
+        "요즘 무슨일이야 40호 「KT 해지 위약금, 오늘 밤 10시 마감」 10:56 공개",
+        "하루한복 유튜브 휴식 결정 → 12/1 04:15 제작·업로드 일시중지 완료",
+        "보험은보라리 01~02호 공개 — 1,024회 · 475회 (첫 이틀)",
+        "건강 요소 10종 심사 제출 완료 (디자인허브)"
+      ],
+      "next": [
+        "하루한복 17호 피드 회복 신호 확인 후 재개 판단",
+        "인스타 @insu_boralee 01호 심의필·캡션 보완",
+        "보험은보라리 03호 16:30 제작 → 18:00 예약"
+      ],
+      "links": [
+        {
+          "label": "요즘 무슨일이야 (@what_now_issue)",
+          "url": "https://www.youtube.com/@what_now_issue",
+          "tail": "채널"
+        },
+        {
+          "label": "보험은보라리 (@boralee_insu)",
+          "url": "https://www.youtube.com/@boralee_insu",
+          "tail": "채널"
+        },
+        {
+          "label": "하루한복 (@haruhanbok_official)",
+          "url": "https://www.youtube.com/@haruhanbok_official",
+          "tail": "채널"
+        }
+      ],
+      "short": "유튜브 3 · 틱톡 2 · 인스타 2"
+    },
+    {
+      "id": "gpt",
+      "emoji": "✍️",
+      "name": "챗GPT",
+      "tier": "글·카피",
+      "handle": "블로그 원고 · 홍보 카피 · 표지/썸네일 일러스트",
+      "role": "블로그 원고 · 홍보 카피 · 표지·썸네일 일러스트",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "08:00 원고 루틴 · 공구형 썸네일 프롬프트 기준 적용",
+      "tags": [
+        "블로그 원고",
+        "썸네일 프롬프트",
+        "크몽 카피",
+        "핸들러스"
+      ],
+      "today": [
+        "블로그 원고 루틴 유지 — 08:00 원고 전달, 발행은 보라님이 직접",
+        "공구 피드형 썸네일 기준 적용 (상단 2/3 실사 여백 + 좌하단 4줄 위계)",
+        "크몽 상세·홍보 카피 초안 작성"
+      ],
+      "next": [
+        "12/1 블로그 원고 3건 (클로드 주제 기반)",
+        "보험은보라리 03호 썸네일 카피 2안",
+        "핸들러스 리모컨 권한 확인 후 브라우저 작업 위임"
+      ],
+      "links": [
+        {
+          "label": "ChatGPT",
+          "url": "https://chat.openai.com/",
+          "tail": "열기"
+        }
+      ],
+      "short": "블로그 원고 · 카피 · 썸네일"
+    },
+    {
+      "id": "claude",
+      "emoji": "🧠",
+      "name": "클로드",
+      "tier": "대본·개발",
+      "handle": "클로드 / 클로드 코드",
+      "role": "유튜브 대본·기획 · 보험/보라원 프로그램 개발",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "12/1 하루한복·미니과학 대본, 보라원 프로그램 개발",
+      "tags": [
+        "숏폼 대본",
+        "주제·키워드",
+        "보라원 개발",
+        "블로그 주제"
+      ],
+      "today": [
+        "12/1 하루한복 대본 · 미니과학 13편 대본 공용 드라이브 업로드",
+        "블로그 주제·핫 키워드 22:00 전달 담당",
+        "보라원(보장분석) 프로그램 개발 진행"
+      ],
+      "next": [
+        "12/2 대본 루틴 이어서 (22:00 주제 → 대본)",
+        "보라원 프로그램 다음 화면 설계",
+        "디자인허브·툴디 업로드용 요소 시안"
+      ],
+      "links": [
+        {
+          "label": "Claude",
+          "url": "https://claude.ai/",
+          "tail": "열기"
+        },
+        {
+          "label": "구글 드라이브 (AI센터)",
+          "url": "https://drive.google.com/drive/my-drive",
+          "tail": "자료"
+        }
+      ],
+      "short": "대본 · 기획 · 보라원 개발"
+    },
+    {
+      "id": "muse",
+      "emoji": "🎬",
+      "name": "뮤즈",
+      "tier": "영상",
+      "handle": "실사 숏폼 영상 · 고품질 비주얼",
+      "role": "실사 숏폼 영상 · 고품질 비주얼",
+      "status": {
+        "text": "대기",
+        "tone": "violet"
+      },
+      "activity": "금전수 7초 릴스 소재 완료 · 실사 스틸 파일럿",
+      "tags": [
+        "실사 릴스",
+        "7초 루프",
+        "스틸→영상"
+      ],
+      "today": [
+        "월운도사 금전수 7초 릴스 소재 (무자막·헤드라인본) 제작 완료",
+        "실사 인물 스틸 + 줌/패닝 + 중앙 자막 방식 파일럿"
+      ],
+      "next": [
+        "월운도사·미니과학 실사 릴스 적용 테스트",
+        "립싱크 실사 모델은 미연결 — 필요 시 대안 협의"
+      ],
+      "links": [],
+      "short": "실사 숏폼 영상 · 비주얼"
+    },
+    {
+      "id": "vooy",
+      "emoji": "📅",
+      "name": "부이",
+      "tier": "Vooy",
+      "handle": "회의록 정리 · 구글 캘린더 일정",
+      "role": "회의록 정리 · 구글 캘린더 일정",
+      "status": {
+        "text": "가동 중",
+        "tone": "green"
+      },
+      "activity": "셋톡 회의록 → 캘린더 등록 · 3일 주기 회의 관리",
+      "tags": [
+        "회의록",
+        "구글 캘린더",
+        "3일 회의"
+      ],
+      "today": [
+        "셋톡 회의록 정리 → 구글 캘린더 일정 등록",
+        "3일 주기 회의(조회수·쿠파스) 일정 관리"
+      ],
+      "next": [
+        "12월 마감 일정(12/2 · 12/15 · 12/18) 캘린더 반영 확인",
+        "이번 주 회의 일정 확정"
+      ],
+      "links": [
+        {
+          "label": "Google 캘린더",
+          "url": "https://calendar.google.com/",
+          "tail": "일정"
+        }
+      ],
+      "short": "회의록 · 구글 캘린더"
+    },
+    {
+      "id": "nlm",
+      "emoji": "📚",
+      "name": "노트북LM",
+      "tier": "분석",
+      "handle": "인스타·유튜브 레퍼런스 심층 분석",
+      "role": "인스타·유튜브 레퍼런스 심층 분석",
+      "status": {
+        "text": "바로가기",
+        "tone": "violet"
+      },
+      "activity": "레퍼런스 소스 정리 · 분석 결과 전달 흐름",
+      "tags": [
+        "레퍼런스 분석",
+        "벤치마킹",
+        "딥리서치"
+      ],
+      "today": [
+        "레퍼런스 채널·릴스 분석 소스 정리",
+        "분석 결과를 셋톡·대시보드로 넘기는 흐름 정리"
+      ],
+      "next": [
+        "월운도사·1분 몸 공부 레퍼런스 20개 딥리서치",
+        "벤치마킹 리포트 요약 → 대장피클 전달"
+      ],
+      "links": [
+        {
+          "label": "NotebookLM",
+          "url": "https://notebooklm.google.com/",
+          "tail": "열기"
+        }
+      ],
+      "note": "노트북LM은 외부 구글 서비스라 셋톡 단체방에 자동 입장은 되지 않습니다. 이 대시보드의 바로가기와 '분석 결과 붙여넣기' 흐름으로 연결합니다.",
+      "short": "레퍼런스 심층 분석"
+    }
+  ],
+  "morning": [
+    {
+      "t": "KT 해지 위약금 환급 신청 완료",
+      "n": "오늘 22:00 마감 · 본인 직접 신청"
+    },
+    {
+      "t": "월운도사 20호 (11/30 22:30) 조회 확인",
+      "n": "피드 노출 회복 신호인지"
+    },
+    {
+      "t": "하루한복 12/1 04:15 휴식 유지 확인",
+      "n": "재개는 피드 회복 후"
+    },
+    {
+      "t": "보험은보라리 03호 18:00 예약 확인",
+      "n": "제작 16:30 → 예약 18:00"
+    },
+    {
+      "t": "디자인허브 심사 결과 확인",
+      "n": "대기 20/20 · 최대 10일"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "all",
+      "label": "전체",
+      "icon": "🗂"
+    },
+    {
+      "id": "youtube",
+      "label": "유튜브",
+      "icon": "▶️"
+    },
+    {
+      "id": "blog",
+      "label": "블로그",
+      "icon": "✍️"
+    },
+    {
+      "id": "clip",
+      "label": "네이버 클립",
+      "icon": "🎬"
+    },
+    {
+      "id": "tiktok",
+      "label": "틱톡",
+      "icon": "🎵"
+    },
+    {
+      "id": "instagram",
+      "label": "인스타",
+      "icon": "📸"
+    },
+    {
+      "id": "threads",
+      "label": "스레드",
+      "icon": "🧵"
+    }
+  ],
+  "channels": [
+    {
+      "platform": "youtube",
+      "name": "월운도사",
+      "handle": "@wolwoondosa",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "예약",
+        "tone": "violet"
+      },
+      "note": "20호 22:30 예약 — 풍수·개운템 편",
+      "metric": "구독 41명",
+      "url": "https://www.youtube.com/@wolwoondosa"
+    },
+    {
+      "platform": "youtube",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "EP09 + 특별편(심장마비 신호) 공개",
+      "metric": "구독 13명",
+      "url": "https://www.youtube.com/@body_study_1"
+    },
+    {
+      "platform": "youtube",
+      "name": "미니과학연구소",
+      "handle": "@mini_mini_lab",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "수정 완료",
+        "tone": "amber"
+      },
+      "note": "12호 완료 · 13편 #shorts 수정 · 3~12호 공개 대기",
+      "metric": "구독 1명",
+      "url": "https://www.youtube.com/@mini_mini_lab"
+    },
+    {
+      "platform": "youtube",
+      "name": "보험은보라리",
+      "handle": "@boralee_insu",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "01~02호 공개 — 1,024회 · 475회",
+      "metric": "구독 2명",
+      "url": "https://www.youtube.com/@boralee_insu"
+    },
+    {
+      "platform": "youtube",
+      "name": "하루한복",
+      "handle": "@haruhanbok_official",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "휴식",
+        "tone": "rose"
+      },
+      "note": "12/1 04:15 제작·업로드 일시중지",
+      "metric": "구독 23명",
+      "url": "https://www.youtube.com/@haruhanbok_official"
+    },
+    {
+      "platform": "youtube",
+      "name": "요즘 무슨일이야",
+      "handle": "@what_now_issue",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "40호 KT 위약금 환급 마감 10:56 공개",
+      "metric": "구독 21명",
+      "url": "https://www.youtube.com/@what_now_issue"
+    },
+    {
+      "platform": "blog",
+      "name": "보험 블로그",
+      "handle": "boralee_insu_",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "정상",
+        "tone": "green"
+      },
+      "note": "저품질 해제 확인 · 묵은 댓글 답글 관리",
+      "metric": "묵은 댓글 답글 중",
+      "url": "https://blog.naver.com/boralee_insu_",
+      "platTag": "네이버 블로그",
+      "ownerNote": "원고·댓글 담당 · 발행은 보라님 직접"
+    },
+    {
+      "platform": "blog",
+      "name": "생활꿀팁 블로그",
+      "handle": "today_lunch_log",
+      "owner": "보라님 직접",
+      "ownerTone": "me",
+      "status": {
+        "text": "일시정지",
+        "tone": "rose"
+      },
+      "note": "'꿀팁 정보통' 전환 후 루틴 정지",
+      "metric": "11-20 글 미노출",
+      "url": "https://blog.naver.com/today_lunch_log",
+      "platTag": "네이버 블로그"
+    },
+    {
+      "platform": "blog",
+      "platTag": "네이버 블로그",
+      "name": "오늘도좋은날",
+      "handle": "ggooddayy.blogspot.com",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "연재 중",
+        "tone": "green"
+      },
+      "note": "1분 몸 공부 EP 연재 (EP14까지) · 애드센스 재검토 12/10 10:00",
+      "metric": "글 30편 목표",
+      "url": "https://ggooddayy.blogspot.com/"
+    },
+    {
+      "platform": "clip",
+      "platTag": "네이버 클립",
+      "name": "1분 몸 공부",
+      "handle": "wontyoubrjh · victo_leee",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "ownerNote": "영상·제목·태그 복사용으로 전달",
+      "status": {
+        "text": "전달",
+        "tone": "violet"
+      },
+      "note": "EP08까지 예약 · 클립 챌린지 4주차 3/3",
+      "metric": "EP09 준비",
+      "url": ""
+    },
+    {
+      "platform": "tiktok",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "green"
+      },
+      "note": "특별편 공개",
+      "metric": "—",
+      "url": "https://www.tiktok.com/@body_study_1"
+    },
+    {
+      "platform": "tiktok",
+      "name": "하루한복",
+      "handle": "@ivybosoxaff",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "공개",
+        "tone": "amber"
+      },
+      "note": "17호 83뷰 — 숏폼 노출 회복 대기",
+      "metric": "83뷰",
+      "url": "https://www.tiktok.com/@ivybosoxaff"
+    },
+    {
+      "platform": "instagram",
+      "name": "월운도사",
+      "handle": "@wolwon_dosa",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "게시",
+        "tone": "green"
+      },
+      "note": "5일차 + 리스트 릴스",
+      "metric": "—",
+      "url": "https://www.instagram.com/wolwon_dosa/"
+    },
+    {
+      "platform": "instagram",
+      "name": "보험은보라리",
+      "handle": "@insu_boralee",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "수정 게시",
+        "tone": "amber"
+      },
+      "note": "01호 수정 게시",
+      "metric": "—",
+      "url": "https://www.instagram.com/insu_boralee/"
+    },
+    {
+      "platform": "instagram",
+      "name": "미니과학연구소",
+      "handle": "@why_261120",
+      "owner": "아기피클",
+      "ownerTone": "baby",
+      "status": {
+        "text": "보류",
+        "tone": "violet"
+      },
+      "note": "계정 목록 미확인 — 릴스 준비만 완료",
+      "metric": "—",
+      "url": "https://www.instagram.com/why_261120/"
+    },
+    {
+      "platform": "threads",
+      "name": "리치노트 홍보",
+      "handle": "@lili_pick_item",
+      "owner": "대장피클",
+      "ownerTone": "main",
+      "status": {
+        "text": "매일",
+        "tone": "green"
+      },
+      "note": "12:30 · 20:30 리치노트 글 운영",
+      "metric": "1일 2회",
+      "url": "https://www.threads.net/@lili_pick_item"
+    },
+    {
+      "platform": "threads",
+      "name": "1분 몸 공부",
+      "handle": "@body_study_1",
+      "owner": "보라님 직접",
+      "ownerTone": "me",
+      "status": {
+        "text": "문구 준비",
+        "tone": "violet"
+      },
+      "note": "보라님이 직접 게시할 문구 준비",
+      "metric": "—",
+      "url": "https://www.threads.net/@body_study_1",
+      "ownerNote": "문구 준비는 대장피클 · 게시는 보라님"
+    }
+  ],
+  "work": [
+    {
+      "emoji": "⚙️",
+      "name": "보장분석 프로그램",
+      "desc": "보라원 · 클로드 코드로 개발",
+      "progress": 45,
+      "status": {
+        "text": "개발 중",
+        "tone": "amber"
+      },
+      "points": [
+        "보장분석 흐름 정리 · 화면 설계",
+        "클로드 코드로 단계 개발",
+        "RP 상담에 바로 쓰는 구조"
+      ],
+      "link": null
+    },
+    {
+      "emoji": "🗂",
+      "name": "개척 CRM · 총람",
+      "desc": "중개사·병원 전수 총람 672개소",
+      "progress": 80,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "총람 개정판 672개소 유지",
+        "CRM 모바일 웹앱 · 구글 시트 DB",
+        "문의 오면 홈페이지·블로그로 연결"
+      ],
+      "link": null
+    },
+    {
+      "emoji": "🌐",
+      "name": "RP 홈페이지",
+      "desc": "nangfejange.github.io",
+      "progress": 90,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "심의필 반영 · GitHub Pages 배포",
+        "카카오 채널 상담 연결",
+        "최신 소식 반영 대기"
+      ],
+      "link": {
+        "label": "홈페이지 열기",
+        "url": "https://nangfejange.github.io/"
+      }
+    },
+    {
+      "emoji": "🥕",
+      "name": "당근 비즈프로필",
+      "desc": "보험설계사 이보라",
+      "progress": 70,
+      "status": {
+        "text": "운영 중",
+        "tone": "green"
+      },
+      "points": [
+        "비즈프로필 소식 발행",
+        "홈페이지 링크 연결",
+        "이웃 소통은 보라님 직접"
+      ],
+      "link": {
+        "label": "당근 열기",
+        "url": "https://www.daangn.com/"
+      }
+    },
+    {
+      "emoji": "📑",
+      "name": "증권 파일철 · 일배책",
+      "desc": "RP 상담 인쇄물",
+      "progress": 85,
+      "status": {
+        "text": "인쇄 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "앞장 4면 인쇄용 PDF · 편집용 PPTX 완성",
+        "일상생활배상책임 인포그래픽 근거 대조 수정본",
+        "최종 인쇄본 확정 대기"
+      ],
+      "link": null
+    }
+  ],
+  "side": [
+    {
+      "emoji": "📚",
+      "name": "리치노트 · 전자책",
+      "desc": "litt.ly/richnote · 3종 판매 중",
+      "progress": 72,
+      "status": {
+        "text": "판매 중",
+        "tone": "green"
+      },
+      "points": [
+        "플래너 3종 판매 (각 5,900원)",
+        "부자노트 v7 · 81칸 실행서 v6 완성",
+        "크몽 1만 원 번들 등록 준비"
+      ],
+      "link": {
+        "label": "리치노트 스토어",
+        "url": "https://litt.ly/richnote"
+      }
+    },
+    {
+      "emoji": "🌍",
+      "name": "아마존 KDP · 페이오니아",
+      "desc": "그림책 1·3·4권",
+      "progress": 60,
+      "status": {
+        "text": "정산 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "그림책 1·3·4권 초안·프리뷰 완료",
+        "페이오니아 주소 증빙 제출 완료",
+        "승인 후 Publish 전환"
+      ],
+      "link": {
+        "label": "Amazon KDP",
+        "url": "https://kdp.amazon.com/"
+      }
+    },
+    {
+      "emoji": "🎨",
+      "name": "미리캔버스 디자인허브 · 툴디",
+      "desc": "AI 요소 판매",
+      "progress": 33,
+      "status": {
+        "text": "심사 대기",
+        "tone": "amber"
+      },
+      "points": [
+        "승인 10종 · 사용 0건 · 수익 0원",
+        "심사 대기 20/20 · 제출 예정 10",
+        "소상공인·유치원·어린이안전 대기 · 정산 계좌 승인"
+      ],
+      "link": {
+        "label": "디자인허브",
+        "url": "https://designhub.miricanvas.com/"
+      }
+    },
+    {
+      "emoji": "🛒",
+      "name": "G마켓 큐레이터",
+      "desc": "매일 22:20 셋톡 전달",
+      "progress": 55,
+      "status": {
+        "text": "매일 루틴",
+        "tone": "green"
+      },
+      "points": [
+        "22:20 링크 정리 → 셋톡 전달",
+        "원고는 보라님이 직접 발행",
+        "쿠팡파트너스 직접 접속은 하지 않음"
+      ],
+      "link": {
+        "label": "셋톡 단체방",
+        "url": "https://chat.gonipro.app"
+      }
+    }
+  ],
+  "report": {
+    "stats": [
+      {
+        "label": "유튜브 6채널 구독자",
+        "value": "101",
+        "unit": "명",
+        "note": "월운도사 41명"
+      },
+      {
+        "label": "최근 최고 조회 편",
+        "value": "1,054",
+        "unit": "회",
+        "note": "요즘 무슨일이야"
+      },
+      {
+        "label": "디자인허브 수익",
+        "value": "0",
+        "unit": "원",
+        "note": "승인 10종 · 사용 0건"
+      },
+      {
+        "label": "리치노트 판매",
+        "value": "3",
+        "unit": "종",
+        "note": "크몽 번들 준비"
+      }
+    ],
+    "youtube": [
+      {
+        "name": "월운도사",
+        "handle": "@wolwoondosa",
+        "subs": "41",
+        "latest": "0",
+        "latestNote": "11/29 화장실 편",
+        "best": "1,741",
+        "bestNote": "11/16"
+      },
+      {
+        "name": "1분 몸 공부",
+        "handle": "@body_study_1",
+        "subs": "13",
+        "latest": "8",
+        "latestNote": "11/30 특별편",
+        "best": "1,284",
+        "bestNote": "11/16"
+      },
+      {
+        "name": "미니과학연구소",
+        "handle": "@mini_mini_lab",
+        "subs": "1",
+        "latest": "4",
+        "latestNote": "11/30 금전수 편",
+        "best": "56",
+        "bestNote": "11/21"
+      },
+      {
+        "name": "보험은보라리",
+        "handle": "@boralee_insu",
+        "subs": "2",
+        "latest": "1,024",
+        "latestNote": "11/29 01호",
+        "best": "1,024",
+        "bestNote": "11/29"
+      },
+      {
+        "name": "하루한복",
+        "handle": "@haruhanbok_official",
+        "subs": "23",
+        "latest": "1",
+        "latestNote": "11/29 편",
+        "best": "1,495",
+        "bestNote": "11/20"
+      },
+      {
+        "name": "요즘 무슨일이야",
+        "handle": "@what_now_issue",
+        "subs": "21",
+        "latest": "6",
+        "latestNote": "11/30 삼성전자 편",
+        "best": "1,054",
+        "bestNote": "11/29"
+      }
+    ],
+    "ytNote": "<b>읽는 법</b> — 11/22 이후 숏츠 피드 노출이 끊긴 채널은 월운도사·하루한복·미니과학 3개(최근 편 0~7회). 보험은보라리·요즘 무슨일이야는 정상 유입(475~1,054회). 2~3편 연속 노출이 붙는지로 회복을 판정합니다.",
+    "cards": [
+      {
+        "emoji": "📚",
+        "name": "리치노트 · 크몽",
+        "desc": "3종 판매 → 번들 확장",
+        "progress": 72,
+        "status": {
+          "text": "판매 중",
+          "tone": "green"
+        },
+        "points": [
+          "플래너 3종 판매 중",
+          "부자노트 v7 · 81칸 v6 완성",
+          "크몽 1만 원 번들 준비"
+        ],
+        "link": {
+          "label": "리치노트",
+          "url": "https://litt.ly/richnote"
+        }
+      },
+      {
+        "emoji": "🎨",
+        "name": "디자인허브",
+        "desc": "승인 10 · 대기 20/20",
+        "progress": 33,
+        "status": {
+          "text": "수익 0원",
+          "tone": "amber"
+        },
+        "points": [
+          "승인 10종 · 사용 0건",
+          "심사 대기 20/20 (최대 10일)",
+          "정산 계좌 승인 완료"
+        ],
+        "link": {
+          "label": "성과 요약",
+          "url": "https://designhub.miricanvas.com/ko/achievement/summary"
+        }
+      },
+      {
+        "emoji": "🌍",
+        "name": "KDP · 페이오니아",
+        "desc": "그림책 1·3·4권 대기",
+        "progress": 60,
+        "status": {
+          "text": "정산 대기",
+          "tone": "amber"
+        },
+        "points": [
+          "초안 3권 프리뷰 완료",
+          "주소 증빙 제출 완료",
+          "승인 후 Publish"
+        ],
+        "link": {
+          "label": "KDP",
+          "url": "https://kdp.amazon.com/"
+        }
+      },
+      {
+        "emoji": "🛒",
+        "name": "G마켓 큐레이터",
+        "desc": "매일 22:20 루틴",
+        "progress": 55,
+        "status": {
+          "text": "매일",
+          "tone": "green"
+        },
+        "points": [
+          "링크 정리 → 셋톡 전달",
+          "원고는 보라님 직접 발행"
+        ],
+        "link": {
+          "label": "셋톡",
+          "url": "https://chat.gonipro.app"
+        }
+      }
+    ],
+    "deadlines": [
+      {
+        "when": "11/30 (오늘) 22:00",
+        "what": "KT 해지 위약금 환급 신청 마감",
+        "note": "본인 직접 신청 · 온라인 09:00~22:00",
+        "hot": true
+      },
+      {
+        "when": "11/30 (오늘)",
+        "what": "도서구입비 처리",
+        "note": "오늘 안에 정리",
+        "hot": true
+      },
+      {
+        "when": "12/02 (수)",
+        "what": "세종시교육청 신세계상품권 설문 마감",
+        "note": "응모 완료 · 발표 대기",
+        "hot": false
+      },
+      {
+        "when": "12/15 (화)",
+        "what": "네이버 클립 크리에이터 모집 마감",
+        "note": "참고 일정",
+        "hot": false
+      },
+      {
+        "when": "12/18 (금)",
+        "what": "맥북 네오 경품 발표",
+        "note": "응모 완료 · 결과만 확인",
+        "hot": false
+      }
+    ],
+    "source": "데이터 기준 2026-11-30 15:10 · 유튜브 구독자·조회수는 공개 채널 화면 실측, 나머지는 사무실 내부 진행 기록입니다. 매일 아침 8시 보고 때 대장피클이 status.json만 갱신하면 이 화면이 자동으로 바뀝니다."
+  }
+}
