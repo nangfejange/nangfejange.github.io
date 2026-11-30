@@ -304,6 +304,21 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
 .mycheck .go{font-size:12px; font-weight:800; color:var(--violet-dark); background:var(--violet-soft);
   padding:6px 10px; border-radius:999px; white-space:nowrap}
 
+
+.chk-tabs{display:flex; gap:6px; margin-bottom:10px}
+.chk-tab{flex:1; padding:8px 10px; border-radius:12px; font-size:13px; font-weight:800;
+  background:#fff; border:1px solid var(--line2); color:var(--ink2); text-align:center}
+.chk-tab[aria-selected="true"]{background:var(--violet); border-color:var(--violet); color:#fff;
+  box-shadow:0 3px 9px rgba(109,74,255,.22)}
+.chk-acts{display:flex; align-items:center; gap:5px; flex-shrink:0}
+.chk-hold{font-size:12px; font-weight:800; color:#6B6480; background:#F3F0FA;
+  padding:6px 9px; border-radius:999px; white-space:nowrap}
+.chk-hold:active{background:#E6DFF7}
+.chk-when{display:inline-block; font-size:11.5px; font-weight:800; color:var(--violet-dark);
+  background:var(--violet-soft); padding:1px 7px; border-radius:999px; margin-top:4px}
+.mycheck li.hold .chk-when{color:var(--amber); background:var(--amber-bg)}
+.mycheck .empty{padding:22px 6px; text-align:center; font-size:13.5px; color:var(--ink3); font-weight:700; display:block}
+
 </style>
 </head>
 <body>
@@ -346,6 +361,11 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
 
     <div class="sec" id="secMyCheck">
       <div class="sec-h"><h2>보라님 직접 체크</h2><span class="hint" id="myCheckHint">남은 0건</span></div>
+      <div class="chk-tabs" id="myCheckTabs" role="tablist" aria-label="체크 상태">
+        <button type="button" class="chk-tab" role="tab" data-ctab="todo" aria-selected="true">할 일 0</button>
+        <button type="button" class="chk-tab" role="tab" data-ctab="hold" aria-selected="false">보류 0</button>
+        <button type="button" class="chk-tab" role="tab" data-ctab="done" aria-selected="false">완료 0</button>
+      </div>
       <ul class="card mycheck" id="myCheckList"></ul>
     </div>
 
@@ -1491,46 +1511,114 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
     $("reportBase").textContent = "기준 " + D.updated;
     $("srcNote").textContent = D.report.source;
 
-    /* ── 보라님 직접 체크 ── */
+    /* ── 보라님 직접 체크 (할 일 · 보류 · 완료) ── */
     var mcList = D.myChecks || [];
-    var doneMap = {};
-    try { doneMap = JSON.parse(localStorage.getItem("nyang_mychecks_v1") || "{}"); } catch(e){}
-    function saveDone(){ try { localStorage.setItem("nyang_mychecks_v1", JSON.stringify(doneMap)); } catch(e){} }
-    function drawMyChecks(){
-      var ul = $("myCheckList"); ul.innerHTML = "";
-      var remain = 0;
-      mcList.forEach(function(item){
-        var isDone = !!doneMap[item.id];
-        if (!isDone) remain++;
-        var li = document.createElement("li");
-        li.className = (item.hot ? "hot " : "") + (isDone ? "done" : "");
-        var btn = document.createElement("button");
-        btn.type = "button"; btn.className = "box";
-        btn.setAttribute("aria-label", item.t + " 완료 표시");
-        btn.textContent = isDone ? "✓" : "";
-        var body = document.createElement("button");
-        body.type = "button"; body.className = "body";
-        body.innerHTML = '<span class="t">' + esc(item.t) + '</span><span class="s">' + esc(item.n) + '</span>';
-        function toggle(){
-          doneMap[item.id] = !doneMap[item.id];
-          saveDone();
-          drawMyChecks();
-        }
-        btn.addEventListener("click", toggle);
-        body.addEventListener("click", toggle);
-        li.appendChild(btn);
-        li.appendChild(body);
-        if (item.url){
-          var a = document.createElement("a");
-          a.className = "go"; a.href = item.url; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = (item.btn || "열기") + " ↗";
-          li.appendChild(a);
-        }
-        ul.appendChild(li);
+    var mcTab = window._mcTab || "todo";
+    var mcState = {};
+    try { mcState = JSON.parse(localStorage.getItem("nyang_mychecks_v2") || "{}"); } catch(e){}
+    // Migrate v1 boolean map if present
+    try {
+      var oldV1 = JSON.parse(localStorage.getItem("nyang_mychecks_v1") || "{}");
+      Object.keys(oldV1).forEach(function(k){
+        if (oldV1[k] && !mcState[k]) mcState[k] = { state: "done", at: "완료" };
       });
-      $("myCheckHint").textContent = remain ? ("남은 " + remain + "건 · 눌러서 체크") : "모두 완료!";
-      $("hdrMyCnt").textContent = remain;
-      $("hdrMyCheck").classList.toggle("all-done", remain === 0);
+    } catch(e){}
+    function saveMc(){ try { localStorage.setItem("nyang_mychecks_v2", JSON.stringify(mcState)); } catch(e){} }
+    function nowStamp(){
+      var d = new Date();
+      var mm = d.getMonth() + 1, dd = d.getDate();
+      var hh = String(d.getHours()).padStart(2, "0"), mi = String(d.getMinutes()).padStart(2, "0");
+      return mm + "/" + dd + " " + hh + ":" + mi;
+    }
+    function setMc(id, st){
+      if (st === "todo") { delete mcState[id]; }
+      else { mcState[id] = { state: st, at: nowStamp() }; }
+      saveMc();
+      drawMyChecks();
+    }
+    function drawMyChecks(){
+      var counts = { todo: 0, hold: 0, done: 0 };
+      mcList.forEach(function(it){
+        var st = (mcState[it.id] && mcState[it.id].state) || "todo";
+        if (counts[st] != null) counts[st]++;
+      });
+
+      var tabBtns = $("myCheckTabs").querySelectorAll(".chk-tab");
+      tabBtns.forEach(function(tb){
+        var k = tb.getAttribute("data-ctab");
+        var lbl = k === "todo" ? "할 일 " : (k === "hold" ? "보류 " : "완료 ");
+        tb.textContent = lbl + counts[k];
+        tb.setAttribute("aria-selected", k === mcTab ? "true" : "false");
+        tb.onclick = function(){ mcTab = k; window._mcTab = k; drawMyChecks(); };
+      });
+
+      var ul = $("myCheckList"); ul.innerHTML = "";
+      var visible = mcList.filter(function(it){
+        var st = (mcState[it.id] && mcState[it.id].state) || "todo";
+        return st === mcTab;
+      });
+      if (mcTab === "done") {
+        visible.sort(function(a, b){
+          var ta = (mcState[a.id] && mcState[a.id].at) || "";
+          var tb = (mcState[b.id] && mcState[b.id].at) || "";
+          return tb.localeCompare(ta);
+        });
+      }
+
+      if (!visible.length){
+        var emp = document.createElement("li");
+        emp.className = "empty";
+        emp.textContent = mcTab === "todo" ? "남은 할 일이 없어요 🎉" : (mcTab === "hold" ? "보류한 항목이 없어요." : "아직 완료한 항목이 없어요.");
+        ul.appendChild(emp);
+      } else {
+        visible.forEach(function(item){
+          var rec = mcState[item.id] || { state: "todo", at: "" };
+          var st = rec.state;
+          var li = document.createElement("li");
+          li.className = (item.hot ? "hot " : "") + (st === "done" ? "done " : "") + (st === "hold" ? "hold" : "");
+
+          var box = document.createElement("button");
+          box.type = "button"; box.className = "box";
+          box.setAttribute("aria-label", item.t + (st === "done" ? " 할 일로 되돌리기" : " 완료 표시"));
+          box.textContent = st === "done" ? "✓" : "";
+          box.addEventListener("click", function(){ setMc(item.id, st === "done" ? "todo" : "done"); });
+
+          var body = document.createElement("button");
+          body.type = "button"; body.className = "body";
+          var whenHtml = rec.at ? '<span class="chk-when">' + esc(rec.at) + (st === "done" ? " 완료" : " 보류") + "</span>" : "";
+          body.innerHTML = '<span class="t">' + esc(item.t) + '</span><span class="s">' + esc(item.n) + "</span>" + whenHtml;
+          body.addEventListener("click", function(){ setMc(item.id, st === "done" ? "todo" : "done"); });
+
+          var acts = document.createElement("div");
+          acts.className = "chk-acts";
+          if (item.url && st !== "done"){
+            var a = document.createElement("a");
+            a.className = "go"; a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+            a.textContent = (item.btn || "열기") + " ↗";
+            acts.appendChild(a);
+          }
+          if (st === "todo"){
+            var hb = document.createElement("button");
+            hb.type = "button"; hb.className = "chk-hold"; hb.textContent = "보류";
+            hb.addEventListener("click", function(){ setMc(item.id, "hold"); });
+            acts.appendChild(hb);
+          } else {
+            var rb = document.createElement("button");
+            rb.type = "button"; rb.className = "chk-hold"; rb.textContent = "할 일로";
+            rb.addEventListener("click", function(){ setMc(item.id, "todo"); });
+            acts.appendChild(rb);
+          }
+
+          li.appendChild(box);
+          li.appendChild(body);
+          li.appendChild(acts);
+          ul.appendChild(li);
+        });
+      }
+
+      $("myCheckHint").textContent = counts.todo ? ("남은 " + counts.todo + "건 · 체크/보류") : "남은 할 일 없음!";
+      $("hdrMyCnt").textContent = counts.todo;
+      $("hdrMyCheck").classList.toggle("all-done", counts.todo === 0);
     }
     drawMyChecks();
 
