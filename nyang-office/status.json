@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30 19:16",
+  "updated": "2026-11-30 19:26",
   "dateLabel": "2026.11.30 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -521,17 +521,17 @@
     },
     {
       "platform": "tiktok",
-      "name": "하루한복",
-      "handle": "@ivybosoxaff",
+      "name": "보험은보라리",
+      "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
       "status": {
         "text": "공개",
-        "tone": "amber"
+        "tone": "green"
       },
-      "note": "17호 83뷰 — 숏폼 노출 회복 대기",
+      "note": "전환 완료 · 01~03호 공개 (앱 비공개 11건 대기)",
       "metric": "83뷰",
-      "url": "https://www.tiktok.com/@ivybosoxaff"
+      "url": "https://www.tiktok.com/@boralee_insu"
     },
     {
       "platform": "instagram",
@@ -1006,10 +1006,10 @@
             "note": "오늘 특별편 35 · EP08 154회"
           },
           {
-            "name": "보험은보라리 (구 하루한복)",
-            "handle": "@boralee_insu 전환 중",
-            "metric": "전환 진행",
-            "note": "17호 83회 → 비공개 후 01~03호 업로드"
+            "name": "보험은보라리",
+            "handle": "@boralee_insu",
+            "metric": "01~03호 공개",
+            "note": "유튜브 통일 완료 · 하루한복 11건 앱 비공개 대기"
           }
         ]
       },
@@ -1129,6 +1129,14 @@
       "t": "'보험은보라리 _하나로' 웹앱 최종본 확인",
       "n": "드라이브 전달본 확인 · 박수아 고객 암호 PDF 3종 비번",
       "hot": false
+    },
+    {
+      "id": "tiktok_private_11",
+      "t": "틱톡 기존 하루한복 11개 앱에서 비공개 전환",
+      "n": "상업적 콘텐츠 표시 영상이라 앱에서만 '나만' 변경 가능 (편당 4탭)",
+      "hot": false,
+      "url": "https://www.tiktok.com/@boralee_insu",
+      "btn": "틱톡"
     }
   ]
 }
