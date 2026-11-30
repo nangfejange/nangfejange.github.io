@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyang-office-v4';
+const CACHE_NAME = 'nyang-office-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',
