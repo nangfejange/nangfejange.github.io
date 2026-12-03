@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 16:39",
+  "updated": "2026-12-03 18:31",
   "dateLabel": "2026.11.30 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -72,7 +72,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "보험은보라리 06호 틱톡 공개 업로드 완료 (18:00 유튜브·18:10 인스타 예정)",
+      "activity": "보험은보라리 06호 유튜브·틱톡·인스타·스레드 발행 완료",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -554,10 +554,10 @@
       "owner": "아기피클",
       "ownerTone": "baby",
       "status": {
-        "text": "게시",
+        "text": "06일차 발행",
         "tone": "green"
       },
-      "note": "01~05일차 캐러셀·릴스 게시 완료",
+      "note": "06일차 캐러셀·릴스·스레드 발행 완료 (팔로워 11명)",
       "metric": "팔로워 10명 · 게시 15개",
       "url": "https://www.instagram.com/insu_boralee/"
     },
