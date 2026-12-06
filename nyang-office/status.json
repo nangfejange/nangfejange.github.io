@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:36",
+  "updated": "2026-12-07 05:09",
   "dateLabel": "2026.11.30 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -72,7 +72,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "요즘 무슨일이야 56호(전세사기 1편·건축물대장) 12:00 예약 · 55호 739회",
+      "activity": "미니과학연구소 16호 비공개 완료 · 요즘 무슨일이야 56호(전세사기 1편) 12:00 예약",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -391,13 +391,13 @@
       "platform": "youtube",
       "name": "미니과학연구소",
       "handle": "@mini_mini_lab",
-      "owner": "대장피클",
-      "ownerTone": "main",
+      "owner": "아기피클",
+      "ownerTone": "baby",
       "status": {
-        "text": "수정 완료",
-        "tone": "amber"
+        "text": "16호 비공개",
+        "tone": "violet"
       },
-      "note": "12호 완료 · 13편 #shorts 수정 · 3~12호 공개 대기",
+      "note": "16호(얼음·공기방울) 12/7 비공개 업로드 · 13~15호 공개 전환 대기",
       "metric": "구독 1명",
       "url": "https://www.youtube.com/@mini_mini_lab"
     },
