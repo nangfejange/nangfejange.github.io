@@ -284,6 +284,10 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
 
 /* ── my checks (보라님 직접 체크) ── */
 .hdr-actions{display:flex; align-items:center; gap:7px}
+.rfbtn{display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:999px;
+  border:1.5px solid #E2DBF7; background:#fff; font-size:16px; cursor:pointer}
+.rfbtn.spin{animation:rfspin .8s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
 .chkbtn{display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:999px;
   background:#fff; color:var(--violet-dark); border:1px solid #D7C9FF; font-size:13px; font-weight:800; white-space:nowrap}
 .chkbtn .cnt{background:var(--rose); color:#fff; font-size:11px; padding:1px 6px; border-radius:999px}
@@ -338,7 +342,7 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
   <div class="hdr-in">
     <div class="hdr-row">
       <div class="brand"><span class="paw">🐾</span><span>냥냥 AI 사무실</span></div>
-      <div class="hdr-actions"><button type="button" class="chkbtn" id="hdrMyCheck">✅ 내 체크 <span class="cnt" id="hdrMyCnt">0</span></button><a class="chatbtn" href="https://chat.gonipro.app" target="_blank" rel="noopener">💬 셋톡</a></div>
+      <div class="hdr-actions"><button type="button" class="rfbtn" id="hdrRefresh" title="최신 현황 다시 불러오기" aria-label="실시간 새로고침">🔄</button><button type="button" class="chkbtn" id="hdrMyCheck">✅ 내 체크 <span class="cnt" id="hdrMyCnt">0</span></button><a class="chatbtn" href="https://chat.gonipro.app" target="_blank" rel="noopener">💬 셋톡</a></div>
     </div>
     <div class="hdr-sub">
       <span id="hdrDate">2026.12.11 (금)</span>
@@ -346,6 +350,8 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
       <span><b>AI 7인</b> 가동 중</span>
       <span class="sep">·</span>
       <span><b id="hdrCh">채널 19</b></span>
+      <span class="sep">·</span>
+      <span id="hdrSync">불러오는 중…</span>
     </div>
   </div>
 </header>
@@ -1917,12 +1923,30 @@ main{max-width:760px; margin:0 auto; padding:14px 16px calc(var(--tabh) + 28px +
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   }
 
-  fetch("./status.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function(r){ if (!r.ok) throw new Error("status.json " + r.status); return r.json(); })
-    .then(function(d){
-      if (d && d.team && d.team.length && d.channels) { render(d); }
-    })
-    .catch(function(){ /* 폴백 데이터 유지 */ });
+  /* ── 실시간 새로고침: 버튼·탭 복귀·5분마다 status.json 최신본 다시 읽기 ── */
+  var lastUpdated = null, loading = false;
+  function hhmm(){ var n = new Date(); return ("0"+n.getHours()).slice(-2) + ":" + ("0"+n.getMinutes()).slice(-2); }
+  function loadStatus(manual){
+    if (loading) return; loading = true;
+    var btn = $("hdrRefresh"), sync = $("hdrSync");
+    if (btn) btn.classList.add("spin");
+    fetch("./status.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("status.json " + r.status); return r.json(); })
+      .then(function(d){
+        if (d && d.team && d.team.length && d.channels) {
+          var changed = d.updated !== lastUpdated;
+          lastUpdated = d.updated;
+          if (changed || manual) render(d);
+          if (sync) sync.textContent = (changed && manual ? "새 현황 반영 " : "확인 ") + hhmm() + " · 기준 " + d.updated;
+        }
+      })
+      .catch(function(){ if (sync) sync.textContent = "연결 실패 · 저장된 현황 표시"; })
+      .then(function(){ loading = false; if (btn) btn.classList.remove("spin"); });
+  }
+  $("hdrRefresh").addEventListener("click", function(){ loadStatus(true); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") loadStatus(false); });
+  setInterval(function(){ if (document.visibilityState === "visible") loadStatus(false); }, 5 * 60 * 1000);
+  loadStatus(false);
 })();
 </script>
 </body>

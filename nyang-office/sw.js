@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyang-office-v5';
+const CACHE_NAME = 'nyang-office-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App shell: cache-first, fallback to network
+  // HTML (page itself): network-first so a page reload always shows the newest version
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).then((res) => {
+        if (res && res.status === 200 && url.origin === self.location.origin) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Other assets (images, icons): cache-first, fallback to network
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
