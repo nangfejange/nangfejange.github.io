@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 14:16",
+  "updated": "2026-12-12 21:35",
   "dateLabel": "2026.12.12 (토)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -434,13 +434,11 @@
       "handle": "@what_now_issue",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "67호 즉시공개",
-        "tone": "green"
-      },
+      "status": "68호 23:30 예약 완료 (미국 반도체 4.2% 급반등 · 월요일 코스피 3대 변수) / 65·66호 1,000회 돌파",
       "note": "67호(광주 비만약 조례 팩트체크) 12/12 14:12 즉시 공개 완료 · 65호(1,033)·66호(651) 급상승",
       "metric": "구독 34명",
-      "url": "https://www.youtube.com/@what_now_issue"
+      "url": "https://www.youtube.com/@what_now_issue",
+      "lastEp": "68호"
     },
     {
       "platform": "blog",
