@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 22:22",
+  "updated": "2026-12-12 22:37",
   "dateLabel": "2026.12.12 (토)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -392,13 +392,11 @@
       "handle": "@mini_mini_lab",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "19호 비공개",
-        "tone": "violet"
-      },
+      "status": "20호(추운 데 나가면 콧물이 줄줄 나는 이유) 비공개 업로드 완료 (13~20호 공개 대기)",
       "note": "19호(머리맡 창문·풍수의 과학) 12/12 비공개 선작업 완료 · 13~19호 공개 전환 대기",
       "metric": "구독 1명",
-      "url": "https://www.youtube.com/@mini_mini_lab"
+      "url": "https://www.youtube.com/@mini_mini_lab",
+      "lastEp": "20호"
     },
     {
       "platform": "youtube",
@@ -558,13 +556,11 @@
       "handle": "@why_261120",
       "owner": "대장피클",
       "ownerTone": "main",
-      "status": {
-        "text": "보류",
-        "tone": "violet"
-      },
+      "status": "20호(추운 데 나가면 콧물이 줄줄 나는 이유) 비공개 업로드 완료 (13~20호 공개 대기)",
       "note": "본폰(대장피클) 미니과학연구소 연계 계정",
       "metric": "—",
-      "url": "https://www.instagram.com/why_261120/"
+      "url": "https://www.instagram.com/why_261120/",
+      "lastEp": "20호"
     },
     {
       "platform": "threads",
