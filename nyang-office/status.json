@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 21:35",
+  "updated": "2026-12-12 22:22",
   "dateLabel": "2026.12.12 (토)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -406,13 +406,11 @@
       "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "15호 예약",
-        "tone": "violet"
-      },
+      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
       "note": "15호(치매보험 지급 조건) 12/13 18:00 예약 · 14호 12/12 18:00 예약 · 13호 공개",
       "metric": "구독 2명",
-      "url": "https://www.youtube.com/@boralee_insu"
+      "url": "https://www.youtube.com/@boralee_insu",
+      "lastEp": "16호"
     },
     {
       "platform": "youtube",
@@ -522,13 +520,11 @@
       "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "15호 공개",
-        "tone": "green"
-      },
+      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
       "note": "15호(치매보험) 12/12 03:09 공개 · 14호(유사암) 02:57 공개(사운드 정상)",
       "metric": "15호 공개",
-      "url": "https://www.tiktok.com/@boralee_insu"
+      "url": "https://www.tiktok.com/@boralee_insu",
+      "lastEp": "16호"
     },
     {
       "platform": "instagram",
@@ -550,13 +546,11 @@
       "handle": "@insu_boralee",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "뮤즈 이관",
-        "tone": "slate"
-      },
+      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
       "note": "12/10 메타(인스타·스레드) 업무 뮤즈 완전 이관 확정으로 피클 운영 중단 유지",
       "metric": "팔로워 11명 · 게시 29개",
-      "url": "https://www.instagram.com/insu_boralee/"
+      "url": "https://www.instagram.com/insu_boralee/",
+      "lastEp": "16호"
     },
     {
       "platform": "instagram",
@@ -609,13 +603,11 @@
       "owner": "아기피클",
       "ownerTone": "baby",
       "ownerNote": "01·03호 공개 · 02·04·05호 초안",
-      "status": {
-        "text": "임시저장",
-        "tone": "amber"
-      },
+      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
       "note": "05호(산정특례, 초안 2266997) 임시저장 완료 · 02호/04호 초안",
       "metric": "05호 초안 저장",
-      "url": "https://clipcreators.naver.com/"
+      "url": "https://clipcreators.naver.com/",
+      "lastEp": "16호"
     },
     {
       "platform": "threads",
@@ -623,13 +615,11 @@
       "handle": "@insu_boralee",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": {
-        "text": "뮤즈 이관",
-        "tone": "slate"
-      },
+      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
       "note": "12/10 메타(인스타·스레드) 업무 뮤즈 완전 이관 확정으로 피클 운영 중단 유지",
       "metric": "소통·성장 전담",
-      "url": "https://www.threads.com/@insu_boralee"
+      "url": "https://www.threads.com/@insu_boralee",
+      "lastEp": "16호"
     }
   ],
   "work": [
