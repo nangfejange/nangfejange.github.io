@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 04:24",
+  "updated": "2026-12-13 16:38",
   "dateLabel": "2026.12.13 (일)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -417,12 +417,13 @@
       "owner": "아기피클",
       "ownerTone": "baby",
       "status": {
-        "text": "휴식 중",
-        "tone": "rose"
+        "text": "재개 · 18호 공개",
+        "tone": "emerald"
       },
-      "note": "11/30 결정대로 피드 회복 대기 휴식 유지",
+      "note": "18호(다음 주 대박나는 띠 TOP3) 공개 완료 · 매일 22:00 루틴",
       "metric": "구독 23명",
-      "url": "https://www.youtube.com/@haruhanbok_official"
+      "url": "https://www.youtube.com/@haruhanbok_official",
+      "lastEp": "18호"
     },
     {
       "platform": "youtube",
@@ -430,7 +431,7 @@
       "handle": "@what_now_issue",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "71호(석유 최고가격 인하) 12:00 예약 완료 / 70호(230회) 공개 중",
+      "status": "71호(석유 최고가격 인하) 공개 완료 · 65~71호 URL 제거",
       "note": "68호(814)·69호(660)·66호(1,115)·65호(1,032) 호조 · 보라색+3D 톤 적용 중",
       "metric": "구독 49명",
       "url": "https://www.youtube.com/@what_now_issue",
