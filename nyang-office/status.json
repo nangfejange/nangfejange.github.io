@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 04:27",
+  "updated": "2026-12-18 16:48",
   "dateLabel": "2026.12.18 (금)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "요즘 무슨일이야 84호(서울 집값 하락·월세 보증금 급등) 12:00 예약 완료",
+      "activity": "보험은보라리 20호(18:00) 예약·틱톡·드라이브 백업 완료",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -79,8 +79,10 @@
         "@insu_boralee"
       ],
       "today": [
-        "요즘 무슨일이야 83호(젠슨 황 추가 외도 시인 및 미 의회 청문회 증언) 12/18 즉시 공개 · 드라이브 공유 완료",
-        "요즘 무슨일이야 84호(서울 아파트값 96주 만에 하락 전환·월세 보증금 2억→3억 급등) 12/18 12:00 예약 · 드라이브 공유 완료"
+        "요즘 무슨일이야 84호(서울 집값·월세 보증금) 12:00 공개 예약·드라이브 완료",
+        "스레드 @jinah.nomad 12/18 블로그 글감 50 정리·드라이브·셋톡 공유",
+        "셋톡 제7차 3일 주기 회의 아기피클 회신(#735)",
+        "보험은보라리 20호(금감원 제3자 의료자문 사전 안내 의무) 18:00 예약·틱톡 공개·드라이브 완료"
       ],
       "next": [
         "요즘 무슨일이야 85호 12/18 21:00 제작 → 23:30 예약 (79호 재시도는 유저 결정 대기)",
@@ -401,11 +403,13 @@
       "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "19호 12/17 18:00 예약 완료 (뇌혈관질환 MRA 인정) + 틱톡·드라이브 완료",
+      "status": "18:00 예약",
       "note": "18호(만기 후 장해보험금, 109회) · 17호(감액기간 계산, 53회) 공개 · 20호(제3자 의료자문) 대기",
       "metric": "구독 2명",
       "url": "https://www.youtube.com/@boralee_insu",
-      "lastEp": "19호"
+      "lastEp": "20호",
+      "lastTitle": "보험사 제3자 의료자문, 이제 의뢰 사유·자문 내용·제공 자료 먼저 알려야 합니다",
+      "todayDone": true
     },
     {
       "platform": "youtube",
@@ -513,11 +517,13 @@
       "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "19호(뇌혈관질환 MRA 인정) 12/17 16:42 공개(모두 · 사운드 정상)",
+      "status": "18:00 예약",
       "note": "18호(76회) · 17호(341회) 공개 유지 · 외부 URL 0건",
       "metric": "19호 공개",
       "url": "https://www.tiktok.com/@boralee_insu",
-      "lastEp": "19호"
+      "lastEp": "20호",
+      "lastTitle": "보험사 제3자 의료자문, 이제 의뢰 사유·자문 내용·제공 자료 먼저 알려야 합니다",
+      "todayDone": true
     },
     {
       "platform": "instagram",
@@ -539,11 +545,13 @@
       "handle": "@insu_boralee",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
+      "status": "18:00 예약",
       "note": "12/10 메타(인스타·스레드) 업무 뮤즈 완전 이관 확정으로 피클 운영 중단 유지",
       "metric": "팔로워 11명 · 게시 29개",
       "url": "https://www.instagram.com/insu_boralee/",
-      "lastEp": "16호"
+      "lastEp": "20호",
+      "lastTitle": "보험사 제3자 의료자문, 이제 의뢰 사유·자문 내용·제공 자료 먼저 알려야 합니다",
+      "todayDone": true
     },
     {
       "platform": "instagram",
@@ -594,11 +602,13 @@
       "owner": "아기피클",
       "ownerTone": "baby",
       "ownerNote": "01·03호 공개 · 02·04·05호 초안",
-      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
+      "status": "18:00 예약",
       "note": "05호(산정특례, 초안 2266997) 임시저장 완료 · 02호/04호 초안",
       "metric": "05호 초안 저장",
       "url": "https://clipcreators.naver.com/",
-      "lastEp": "16호"
+      "lastEp": "20호",
+      "lastTitle": "보험사 제3자 의료자문, 이제 의뢰 사유·자문 내용·제공 자료 먼저 알려야 합니다",
+      "todayDone": true
     },
     {
       "platform": "threads",
@@ -606,11 +616,13 @@
       "handle": "@insu_boralee",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "16호 12/14 18:00 예약 완료 (보험 감액기간이란?) + 틱톡·드라이브 완료",
+      "status": "18:00 예약",
       "note": "12/10 메타(인스타·스레드) 업무 뮤즈 완전 이관 확정으로 피클 운영 중단 유지",
       "metric": "소통·성장 전담",
       "url": "https://www.threads.com/@insu_boralee",
-      "lastEp": "16호"
+      "lastEp": "20호",
+      "lastTitle": "보험사 제3자 의료자문, 이제 의뢰 사유·자문 내용·제공 자료 먼저 알려야 합니다",
+      "todayDone": true
     }
   ],
   "work": [
