@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 02:46",
+  "updated": "2026-12-20 02:51",
   "dateLabel": "2026.12.20 (일)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "리셋 전 선작업 — 요즘 88호·보험 22호 완료, 미니과학 23호 진행 중",
+      "activity": "리셋 전 선작업 3건 완료 & 매일 02:30 선작업 루틴 등록",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,8 +78,8 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "요즘 88호(12:00 예약) · 보험 22호(18:00 예약·틱톡 공개) 완료",
-      "next": "미니과학 23호 완료 보고 및 02:30 선작업 루틴 가동",
+      "today": "요즘 88호(12:00 예약)·보험 22호(18:00 예약·틱톡)·미니과학 23호(비공개) 선작업 완료",
+      "next": "21:00 요즘 89호 · 22:00 하루한복 25호(뱀띠)",
       "links": [
         {
           "label": "요즘 무슨일이야 (@what_now_issue)",
@@ -381,13 +381,15 @@
       "handle": "@mini_mini_lab",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "비공개 업로드 (13~22호 10편 대기)",
+      "status": "비공개 (13~23호 11편 대기)",
       "note": "21호(거울·풍수의 과학 8편) 12/17 비공개 업로드 완료 · 13~21호 공개 전환 대기",
       "metric": "구독 1명",
       "url": "https://www.youtube.com/@mini_mini_lab",
       "lastEp": "22호",
       "lastTitle": "추운 날 귀가 제일 먼저 시린 이유",
-      "todayDone": true
+      "todayDone": true,
+      "latest": "23호 — 변기 뚜껑 닫으면 돈이 안 샌다? 과학으로 따져 봤어요 (비공개, 선작업)",
+      "link": "https://youtube.com/shorts/BOvirlL3_gI"
     },
     {
       "platform": "youtube",
@@ -557,13 +559,15 @@
       "handle": "@why_261120",
       "owner": "대장피클",
       "ownerTone": "main",
-      "status": "비공개 업로드 (13~22호 10편 대기)",
+      "status": "비공개 (13~23호 11편 대기)",
       "note": "본폰(대장피클) 미니과학연구소 연계 계정",
       "metric": "—",
       "url": "https://www.instagram.com/why_261120/",
       "lastEp": "22호",
       "lastTitle": "추운 날 귀가 제일 먼저 시린 이유",
-      "todayDone": true
+      "todayDone": true,
+      "latest": "23호 — 변기 뚜껑 닫으면 돈이 안 샌다? 과학으로 따져 봤어요 (비공개, 선작업)",
+      "link": "https://youtube.com/shorts/BOvirlL3_gI"
     },
     {
       "platform": "threads",
