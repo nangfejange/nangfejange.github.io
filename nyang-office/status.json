@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 02:46",
+  "updated": "2026-12-21 02:51",
   "dateLabel": "2026.12.21 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "미니과학 24호 비공개 완료 · 보험 23호 진행 중",
+      "activity": "리셋 전 선작업 2건 완료 (보험 23호 · 미니과학 24호)",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,7 +78,7 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "리셋 전 선작업: 미니과학 24호 비공개 완료, 보험 23호 업로드 중",
+      "today": "보험 23호(18:00 예약·틱톡 공개) + 미니과학 24호(비공개)",
       "next": "04:05 요즘 무슨일이야 90호",
       "links": [
         {
@@ -399,13 +399,15 @@
       "handle": "@boralee_insu",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "18:00 예약",
+      "status": "23호(대물배상 견인비) 18:00 예약",
       "note": "21호(운전자보험 형사합의금 명확화) 18:00 예약 · 다음 22호(스마트워치 보상)",
       "metric": "구독 2명",
       "url": "https://www.youtube.com/@boralee_insu",
       "lastEp": "21호",
       "lastTitle": "운전자보험 형사합의금, 합의서 제출처에 법원 추가·만기 후 합의도 보상됩니다",
-      "todayDone": true
+      "todayDone": true,
+      "lastUpdated": "2026-12-21 02:51",
+      "detail": "23호(금감원 2027 특집 7/7 대물배상 견인비) 12/21 18:00 예약 · 틱톡 공개 · 드라이브 백업"
     },
     {
       "platform": "youtube",
