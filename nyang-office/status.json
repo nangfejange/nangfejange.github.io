@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 02:51",
+  "updated": "2026-12-21 04:29",
   "dateLabel": "2026.12.21 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "리셋 전 선작업 2건 완료 (보험 23호 · 미니과학 24호)",
+      "activity": "요즘 무슨일이야 90호 12:00 예약 완료",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,8 +78,8 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "보험 23호(18:00 예약·틱톡 공개) + 미니과학 24호(비공개)",
-      "next": "04:05 요즘 무슨일이야 90호",
+      "today": "요즘 90호(12:00 예약) + 보험 23호(18:00 예약) + 미니과학 24호(비공개)",
+      "next": "10:05 스레드 블로그 글감 50",
       "links": [
         {
           "label": "요즘 무슨일이야 (@what_now_issue)",
@@ -431,7 +431,7 @@
       "handle": "@what_now_issue",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "89호 23:30 예약 완료",
+      "status": "90호(미 AI칩 47곳 제재) 12:00 예약",
       "note": "87호(한미 정상회담) 23:30 예약 · 다음 88호 12/20 12:00",
       "metric": "구독 62명",
       "url": "https://www.youtube.com/@what_now_issue",
@@ -440,8 +440,8 @@
       "todayDone": true,
       "latest": "88호 — 한미 안보협의 연초 재개…핵잠 양자협정·조선업 TF 재가동 (12/20 12:00 예약, 선작업)",
       "link": "https://youtube.com/shorts/o_WyrGkTCI8",
-      "lastUpdated": "2026-12-20 21:26",
-      "detail": "89호(공시가 동결에도 종부세 5조 증가) 23:30 예약 · 엔딩 훅 테스트 2/7"
+      "lastUpdated": "2026-12-21 04:29",
+      "detail": "90호(미 AI칩 47곳 수출통제·마인드SJ·나스닥100/PCE) 12/21 12:00 예약 · 엔딩 테스트 3/7 · 드라이브 백업"
     },
     {
       "platform": "blog",
