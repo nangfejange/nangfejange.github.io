@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 21:26",
+  "updated": "2026-12-20 22:23",
   "dateLabel": "2026.12.20 (일)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "요즘 무슨일이야 89호 23:30 예약 완료",
+      "activity": "하루한복 25호(2027 뱀띠 A티어) 공개 완료",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,8 +78,8 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "88·89호 예약 + 보험 22호 예약 + 미니과학 23호 비공개",
-      "next": "22:00 하루한복 25호(뱀띠)",
+      "today": "88·89호 예약 + 보험 22호 예약 + 미니과학 23호 비공개 + 하루한복 25호 공개",
+      "next": "23:50 셋톡 일일 보고 · 12/21 02:30 선작업",
       "links": [
         {
           "label": "요즘 무슨일이야 (@what_now_issue)",
@@ -411,13 +411,15 @@
       "handle": "@haruhanbok_official",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "공개 완료",
+      "status": "25호(2027 뱀띠 A) 공개 완료",
       "note": "24호(12/19 B트랙 · 2027 돼지띠 S티어) 공개 · 다음 25호(뱀띠 A티어)",
       "metric": "구독 23명",
       "url": "https://www.youtube.com/@haruhanbok_official",
       "lastEp": "24호",
       "lastTitle": "2027년 그동안 고생한 만큼 돌려받는 띠, 돼지띠예요",
-      "todayDone": true
+      "todayDone": true,
+      "lastUpdated": "2026-12-20 22:23",
+      "detail": "25호(2027 뱀띠 A티어 상승운) 유튜브 단독 즉시 공개 · 유료 프로모션 표시"
     },
     {
       "platform": "youtube",
