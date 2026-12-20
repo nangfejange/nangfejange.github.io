@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20 22:23",
-  "dateLabel": "2026.12.20 (일)",
+  "updated": "2026-12-21 02:46",
+  "dateLabel": "2026.12.21 (월)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
   "team": [
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "하루한복 25호(2027 뱀띠 A티어) 공개 완료",
+      "activity": "미니과학 24호 비공개 완료 · 보험 23호 진행 중",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,8 +78,8 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "88·89호 예약 + 보험 22호 예약 + 미니과학 23호 비공개 + 하루한복 25호 공개",
-      "next": "23:50 셋톡 일일 보고 · 12/21 02:30 선작업",
+      "today": "리셋 전 선작업: 미니과학 24호 비공개 완료, 보험 23호 업로드 중",
+      "next": "04:05 요즘 무슨일이야 90호",
       "links": [
         {
           "label": "요즘 무슨일이야 (@what_now_issue)",
@@ -381,7 +381,7 @@
       "handle": "@mini_mini_lab",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "비공개 (13~23호 11편 대기)",
+      "status": "24호(눈 오는 밤) 비공개 완료",
       "note": "21호(거울·풍수의 과학 8편) 12/17 비공개 업로드 완료 · 13~21호 공개 전환 대기",
       "metric": "구독 1명",
       "url": "https://www.youtube.com/@mini_mini_lab",
@@ -389,7 +389,9 @@
       "lastTitle": "추운 날 귀가 제일 먼저 시린 이유",
       "todayDone": true,
       "latest": "23호 — 변기 뚜껑 닫으면 돈이 안 샌다? 과학으로 따져 봤어요 (비공개, 선작업)",
-      "link": "https://youtube.com/shorts/BOvirlL3_gI"
+      "link": "https://youtube.com/shorts/BOvirlL3_gI",
+      "lastUpdated": "2026-12-21 02:46",
+      "detail": "24호(눈 오는 밤이 유난히 조용한 이유) 비공개 업로드 · 저작권 문제없음"
     },
     {
       "platform": "youtube",
