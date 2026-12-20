@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 02:51",
+  "updated": "2026-12-20 21:26",
   "dateLabel": "2026.12.20 (일)",
   "headline": "7명이 한 사무실에서 일하고 있어요",
   "subline": "대장피클이 총괄하고, 6명이 채널·프로젝트를 나눠 맡습니다.",
@@ -70,7 +70,7 @@
         "text": "가동 중",
         "tone": "green"
       },
-      "activity": "리셋 전 선작업 3건 완료 & 매일 02:30 선작업 루틴 등록",
+      "activity": "요즘 무슨일이야 89호 23:30 예약 완료",
       "tags": [
         "@what_now_issue",
         "@boralee_insu",
@@ -78,8 +78,8 @@
         "@ivybosoxaff",
         "@insu_boralee"
       ],
-      "today": "요즘 88호(12:00 예약)·보험 22호(18:00 예약·틱톡)·미니과학 23호(비공개) 선작업 완료",
-      "next": "21:00 요즘 89호 · 22:00 하루한복 25호(뱀띠)",
+      "today": "88·89호 예약 + 보험 22호 예약 + 미니과학 23호 비공개",
+      "next": "22:00 하루한복 25호(뱀띠)",
       "links": [
         {
           "label": "요즘 무슨일이야 (@what_now_issue)",
@@ -425,7 +425,7 @@
       "handle": "@what_now_issue",
       "owner": "아기피클",
       "ownerTone": "baby",
-      "status": "예약됨 (12/20 12:00)",
+      "status": "89호 23:30 예약 완료",
       "note": "87호(한미 정상회담) 23:30 예약 · 다음 88호 12/20 12:00",
       "metric": "구독 62명",
       "url": "https://www.youtube.com/@what_now_issue",
@@ -433,7 +433,9 @@
       "lastTitle": "마러라고 한미 정상회담, 공동선언 없이…미군 철수까지 거론",
       "todayDone": true,
       "latest": "88호 — 한미 안보협의 연초 재개…핵잠 양자협정·조선업 TF 재가동 (12/20 12:00 예약, 선작업)",
-      "link": "https://youtube.com/shorts/o_WyrGkTCI8"
+      "link": "https://youtube.com/shorts/o_WyrGkTCI8",
+      "lastUpdated": "2026-12-20 21:26",
+      "detail": "89호(공시가 동결에도 종부세 5조 증가) 23:30 예약 · 엔딩 훅 테스트 2/7"
     },
     {
       "platform": "blog",
